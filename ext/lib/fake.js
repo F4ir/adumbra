@@ -1,5 +1,5 @@
 // Sites that pretend to be another one, like dlscord.com. This only looks at the address, so nothing is sent anywhere.
-import { chain, noWww, site } from './shared.js';
+import { chain, noWww, short, site } from './shared.js';
 // Name in the address: the real site, then what else belongs to the same company. A name with "-" in front is also a normal word, or too short to compare letter by letter.
 const BRANDS = Object.fromEntries(`
 discord discord.com discordapp.com discordapp.net discord.gg discord.gift discord.gifts discord.new discord.media discordstatus.com discordmerch.com
@@ -111,7 +111,7 @@ function like(word) {
 export const home = (host, to) => { const r = fake(host); return Object.entries(BRANDS).some(([n, b]) => b.hosts[0] === r && (chain(to).some(h => b.hosts.includes(h)) || !b.plain && site(to).split('.')[0] === n)); };
 // Is this address made to look like a well-known site? Gives the real one, or ''.
 export function fake(host) {
-  host = noWww(host.toLowerCase()); if (!host.includes('.') || /^[\d.]+$/.test(host) || host.includes(':') || chain(host).some(h => OWN.has(h))) return '';
+  host = short(noWww(host.toLowerCase())); if (!host.includes('.') || /^[\d.]+$/.test(host) || host.includes(':') || chain(host).some(h => OWN.has(h))) return '';
   const real = n => BRANDS[n].hosts[0], base = HOSTING.find(h => host.endsWith('.' + h)), own = base ? host.slice(0, -base.length - 1).split('.').at(-1) + '.' + base : site(host), front = host.slice(0, -own.length - 1);
   // discord.com.something.xyz: the address in front is only for show.
   if (front && !PASS.test(host)) for (const n of NAMES) for (const h of BRANDS[n].hosts) if (h.length > 5 && ('.' + front + '.').includes('.' + h + '.')) return h;

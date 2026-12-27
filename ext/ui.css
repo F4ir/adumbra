@@ -52,7 +52,7 @@ button.row:hover{background:var(--card2)}.row+.row,.det+.row{border-top:1px soli
 .brand{display:flex;align-items:center;gap:10px;font:650 19px/1 "Segoe UI Variable Display","Segoe UI",sans-serif;letter-spacing:-.02em;padding:4px 10px 20px}
 .nav{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;border:0;background:none;color:var(--mut);text-align:left;font-weight:550}.nav:hover{color:var(--tx);background:var(--card)}.nav[aria-current]{color:var(--tx);background:var(--card2)}.nav[aria-current] .i{color:var(--ac)}
 .power{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-weight:550}.power span{flex:1}
-main{padding:34px 40px 80px;max-width:900px;width:100%;display:grid;gap:18px;align-content:start}
+main{padding:34px 40px 80px;max-width:900px;width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
 main>h1{margin-bottom:4px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
 .card>h2{margin-bottom:2px}.card>h2+p{color:var(--mut);margin-bottom:12px;max-width:64ch}

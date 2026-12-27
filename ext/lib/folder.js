@@ -30,8 +30,9 @@ export async function inside(dir) {
 }
 
 // All or nothing. First every new file is written next to the old one, and only when all of them are there they change places. The stamp goes last: Umbra restarts when that one changes.
+// The list of files also waits until the end: after an update that broke off halfway it still names the old files, so the next one can clean them up.
 export async function replace(dir, files) {
-  const old = await json(dir, LIST), last = ['manifest.json', STAMP], todo = [];
+  const old = await json(dir, LIST), last = ['manifest.json', LIST, STAMP], todo = [];
   const undo = async () => { for (const x of todo) { await x.w?.abort().catch(() => {}); if (!x.was) await drop(dir, x.file).catch(() => {}); else if (x.done) { const [d, n] = await at(dir, x.file), w = await (await d.getFileHandle(n)).createWritable(); await w.write(x.was); await w.close(); } } };
   const close = async x => { const w = x.w; x.w = null; x.done = true; await w.close(); };
   try {

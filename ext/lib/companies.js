@@ -1,4 +1,5 @@
 // Who is behind a domain. Own list, kept by hand. a = ads, t = visitor statistics, s = social, v = helpful parts of a site, m = video/audio, c = chat/feedback, k = consent
+import { short } from './shared.js';
 const D = `
 Google|a|doubleclick.net googlesyndication.com googleadservices.com 2mdn.net adservice.google.com admob.com google-ads.com
 Google Analytics|t|google-analytics.com googletagmanager.com googletagservices.com analytics.google.com app-measurement.com
@@ -198,7 +199,7 @@ bol|a|partner.bol.com
 const map = new Map();
 for (const line of D.trim().split('\n')) { const [name, cat, hosts] = line.split('|'); for (const h of hosts.split(' ')) map.set(h, { name, cat }); }
 export function company(host) {
-  for (let h = host; h.includes('.'); h = h.slice(h.indexOf('.') + 1)) { const c = map.get(h); if (c) return c; }
+  for (let h = short(host); h.includes('.'); h = h.slice(h.indexOf('.') + 1)) { const c = map.get(h); if (c) return c; }
   return null;
 }
 export const cats = ['a', 't', 's', 'c', 'k', 'm', 'v', 'o'];

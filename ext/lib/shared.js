@@ -8,7 +8,9 @@ export const BUCKETS = 1024;
 export function bucketOf(host) { let h = 5381; for (let i = 0; i < host.length; i++) h = (h * 33 ^ host.charCodeAt(i)) >>> 0; return h % BUCKETS; }
 
 // www.a.co.uk -> [www.a.co.uk, a.co.uk, co.uk, uk]
-export function chain(host) { const out = [host]; for (let i = host.indexOf('.'); i > 0; i = host.indexOf('.', i + 1)) out.push(host.slice(i + 1)); return out; }
+// A real name is at most 253 characters. Pages can make links with far longer ones: only the end counts, else this costs seconds and lots of memory.
+export const short = host => host.length > 253 ? host.slice(-253).replace(/^[^.]*\./, '') : host;
+export function chain(host) { host = short(host); const out = [host]; for (let i = host.indexOf('.'); i > 0; i = host.indexOf('.', i + 1)) out.push(host.slice(i + 1)); return out; }
 export function entities(host) { const out = []; for (let h of chain(host)) for (let i = h.lastIndexOf('.'); i > 0; i = h.lastIndexOf('.')) { h = h.slice(0, i); out.push(h + '.*'); } return [...new Set(out)]; }
 export const inList = (host, list) => !!host && list.some(h => host === h || host.endsWith('.' + h));
 export const hostOf = url => { try { const u = new URL(url); return /^(https?|wss?):$/.test(u.protocol) ? u.hostname.replace(/\.$/, '') : ''; } catch { return ''; } };
