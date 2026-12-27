@@ -16,7 +16,7 @@ const OURS = '.umbra-bar,.umbra-seg,.umbra-skip,.umbra-toast,.umbra-time';
 /** cfg: the YouTube settings, player: the player on screen, videoId: the video in the address, busy: an ad is playing, found: tells the menu what is known. */
 export function parts({ cfg, player, videoId, busy, found }) {
   const $ = (s, r = document) => r.querySelector(s), names = NAMES[cfg.nl ? 'nl' : 'en'], mode = s => cfg.parts[s.c], clean = (what = OURS) => { for (const x of document.querySelectorAll(what)) x.remove(); };
-  let known = [], segs = [], id = '?', last = '', tries = 0, tried = '', bar = null, drawn = '', button = null, on = null, since = 0, soon = 0, toastT = 0;
+  let known = [], segs = [], many = 0, dead = false, id = '?', last = '', tries = 0, tried = '', bar = null, drawn = '', button = null, on = null, since = 0, soon = 0, toastT = 0;
   clean();
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 
@@ -29,9 +29,9 @@ export function parts({ cfg, player, videoId, busy, found }) {
   // The small player in the corner keeps playing while the address is that of another page.
   const mini = () => !!$('ytd-app[miniplayer-is-active], ytd-miniplayer[active]'), current = () => { const now = videoId(); if (now) last = now; return now || (mini() ? last : ''); };
   const load = async () => {
-    const now = current(); if (now === id) return; id = now; if (tried !== now) tries = 0; tried = now; reset(); if (!now || !cfg.sponsor) return;
+    if (dead) return; const now = current(); if (now === id) return; id = now; if (tried !== now) tries = 0; tried = now; reset(); if (!now || !cfg.sponsor) return;
     const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(now)))].map(b => b.toString(16).padStart(2, '0')).join('');
-    const list = await tell({ what: 'segments', prefix: h.slice(0, 4) }); if (id !== now) return;
+    const list = await tell({ what: 'segments', prefix: h.slice(0, 4) }); if (id !== now || dead) return;
     // No answer: ask again, first soon and then once a minute.
     if (!Array.isArray(list)) { setTimeout(() => { if (id === now) { id = '?'; load(); } }, Math.min(6e4, 4000 * ++tries)); return; }
     tries = 0; known = (list.find(x => x?.videoID === now)?.segments ?? []).filter(s => Object.hasOwn(PARTS, s.category) && s.segment?.every(Number.isFinite)).map(s => ({ a: s.segment[0], b: s.segment[1], c: s.category, len: s.videoDuration, poi: s.category === 'poi_highlight', done: false, free: null, last: 0 })).filter(s => s.poi || s.b - s.a > 1).sort((x, y) => x.a - y.a); pick(); tick();
@@ -41,11 +41,12 @@ export function parts({ cfg, player, videoId, busy, found }) {
 
   const draw = v => {
     const p = player(), line = $('.ytp-progress-bar', p); if (!line || !Number.isFinite(v.duration)) return;
-    const key = id + '|' + Math.round(v.duration) + '|' + cfg.length; if (drawn === key && bar?.parentNode === line) return;
+    const key = id + '|' + Math.round(v.duration) + '|' + cfg.length; // Scripts of an older Umbra that are still in the page can take the colours away.
+    if (drawn === key && bar?.parentNode === line && bar.childElementCount === many) return;
     clean('.umbra-bar,.umbra-time'); drawn = key; bar = el('div', 'umbra-bar'); const list = segs.filter(s => fits(s, v));
     // Short ones on top, otherwise a long one hides them.
     for (const s of list.toSorted((x, y) => x.poi - y.poi || (y.b - y.a) - (x.b - x.a))) { const d = el('div', 'umbra-seg' + (s.poi ? ' umbra-poi' : '')); d.dataset.kind = s.c; d.style.background = PARTS[s.c][0]; d.style.left = s.a / v.duration * 100 + '%'; d.style.width = (Math.min(s.b, v.duration) - s.a) / v.duration * 100 + '%'; bar.append(d); }
-    line.append(bar);
+    many = bar.childElementCount; line.append(bar);
     if (cfg.length) {
       let gone = 0, end = 0; for (const s of list) if (!s.poi && mode(s) !== 'bar') { gone += Math.max(0, Math.min(s.b, v.duration) - Math.max(s.a, end)); end = Math.max(end, s.b); }
       const n = Math.floor(v.duration - gone), two = x => String(x).padStart(2, '0'), at = $('.ytp-time-duration', p);
@@ -78,6 +79,7 @@ export function parts({ cfg, player, videoId, busy, found }) {
   const auto = s => !s.poi && !s.free && Date.now() - s.last > 1000 && (mode(s) === 'always' || mode(s) === 'once' && !s.done);
 
   const tick = () => {
+    if (dead) return;
     if (id !== current()) load();
     const p = player(), v = p && $('video', p); if (!v || !segs.length || !cfg.sponsor) { if (button) hide(); return; }
     if (busy(p)) { hide(); return; }
@@ -98,6 +100,6 @@ export function parts({ cfg, player, videoId, busy, found }) {
     tick, load,
     /** A setting changed. */
     again(had) { if (had !== cfg.sponsor) { id = '?'; reset(); load(); } else if (known.length) pick(); },
-    stop() { clearTimeout(soon); clean(); },
+    stop() { dead = true; clearTimeout(soon); clearTimeout(toastT); clean(); },
   };
 }
