@@ -1,6 +1,7 @@
 // Page scripts: registered with the browser so they run before the page does.
 import { api, isOn, patternsFor, PRIVATE } from '../../lib/shared.js';
 import { TRUST } from '../../lib/paste.js';
+import { REAL } from '../../lib/scare.js';
 import { MAPS, PLACES } from '../../lib/where.js';
 import { LOGINS } from '../../lib/logins.js';
 import { SEARCH } from '../../lib/search.js';
@@ -35,6 +36,7 @@ export const applyScripts = serial(async () => {
     if (c.loc) for (const [id, world] of [['geo', 'MAIN'], ['geoask', 'ISOLATED']]) add(id, [`content/${id}.js`], { world, matchOriginAsFallback: true, excludeMatches: [...new Set([...not, ...patternsFor([...PLACES, ...c.locYes]), ...MAPS, ...YT])] });
     if (c.grab) add('windows', ['content/windows.js'], { world: 'MAIN', matchOriginAsFallback: true, excludeMatches: [...new Set([...not, ...YT])] });
     if (c.paste) for (const [id, world] of [['paste', 'MAIN'], ['pasteask', 'ISOLATED']]) add(id, [`content/${id}.js`], { world, matchOriginAsFallback: true, excludeMatches: [...new Set([...not, ...YT, ...patternsFor([...TRUST, 'localhost', '127.0.0.1', ...c.pasteOk])])] });
+    if (c.scare) for (const [id, world] of [['scareask', 'ISOLATED'], ['scare', 'MAIN']]) add(id, [`content/${id}.js`], { world, matchOriginAsFallback: true, excludeMatches: [...new Set([...not, ...YT, ...patternsFor([...REAL, ...c.scareOk])])] });
     if (c.notify) add('notify', ['content/notify.js'], { world: 'MAIN' });
     if (c.hits) add('results', ['content/results.js'], { matches: SEARCH, allFrames: false });
     if (!STORE && c.picture) add('picture', ['content/picture.js'], { matches: SEARCH.filter(x => x.includes('google')), allFrames: false });

@@ -9,8 +9,8 @@ ytd-watch-metadata button:has(>.umbra-no){width:auto!important;padding:0 14px 0 
 
 /** cfg: the YouTube settings, player: the player on screen, videoId: the video in the address, busy: an ad is playing. */
 export function more({ cfg, player, videoId, busy }) {
-  const $ = (s, r = document) => r.querySelector(s), T = cfg.nl ? { hide: n => `${n} niet meer tonen`, gone: n => `Je ziet geen video's meer van ${n}.`, back: 'Terug', bad: 'Dat lukte niet. Ververs de pagina en probeer het opnieuw.', no: 'Schatting van Return YouTube Dislike', loop: ['Stukje herhalen: klik bij het begin', 'Stukje herhalen: klik bij het eind', 'Stop met herhalen'], said: ['Herhalen staat uit.', 'Begin gekozen. Klik nog een keer bij het eind.', 'Dit stukje wordt herhaald.'] }
-    : { hide: n => `Never show ${n}`, gone: n => `You will not see videos of ${n} any more.`, back: 'Undo', bad: 'That did not work. Reload the page and try again.', no: 'Estimate by Return YouTube Dislike', loop: ['Repeat a part: click at the start', 'Repeat a part: click at the end', 'Stop repeating'], said: ['Repeating is off.', 'Start chosen. Click again at the end.', 'This part repeats now.'] };
+  const $ = (s, r = document) => r.querySelector(s), W = { nl: { hide: n => `${n} niet meer tonen`, gone: n => `Je ziet geen video's meer van ${n}.`, back: 'Terug', bad: 'Dat lukte niet. Ververs de pagina en probeer het opnieuw.', no: 'Schatting van Return YouTube Dislike', loop: ['Stukje herhalen: klik bij het begin', 'Stukje herhalen: klik bij het eind', 'Stop met herhalen'], said: ['Herhalen staat uit.', 'Begin gekozen. Klik nog een keer bij het eind.', 'Dit stukje wordt herhaald.'] },
+    en: { hide: n => `Never show ${n}`, gone: n => `You will not see videos of ${n} any more.`, back: 'Undo', bad: 'That did not work. Reload the page and try again.', no: 'Estimate by Return YouTube Dislike', loop: ['Repeat a part: click at the start', 'Repeat a part: click at the end', 'Stop repeating'], said: ['Repeating is off.', 'Start chosen. Click again at the end.', 'This part repeats now.'] } }, T = new Proxy({}, { get: (_, k) => W[cfg.nl ? 'nl' : 'en'][k] }); // the language can change while the page is open
   const el = (n, style, text) => { const e = document.createElement(n); if (style) e.style.cssText = style; if (text) e.textContent = text; return e; };
   const box = style => { const e = el('div', 'all:initial;' + style), r = e.attachShadow({ mode: 'closed' }); return [e, r]; }, FONT = 'font:500 13px/1.35 system-ui,sans-serif;';
   let dead = false, dirty = true;
@@ -135,7 +135,7 @@ export function more({ cfg, player, videoId, busy }) {
     looping: () => part.length === 2,
     tick() { if (dead) return; loop(); votes(); if (dirty) { dirty = false; titles(); channels(); } },
     /** A setting changed: look at every title again. */
-    again(redo) { no = cfg.noChannels ?? []; if (redo) for (const [at, s] of cards) back(at, s); if (!cfg.votes) voted = '-'; if (!cfg.block) tip.style.display = 'none'; dirty = true; this.tick(); },
+    again(redo) { no = cfg.noChannels ?? []; if (redo) for (const [at, s] of cards) back(at, s); if (!cfg.votes) voted = '-'; if (!cfg.block) tip.style.display = 'none'; show(); dirty = true; this.tick(); },
     stop() { dead = true; seen.disconnect(); removeEventListener('pointerover', over); clearTimeout(soon); stopLoop(); knob?.remove(); tip.remove(); last?.remove(); for (const [at, s] of cards) back(at, s); for (const [b] of gone) b.removeAttribute('data-umbra-gone'); for (const x of document.querySelectorAll('.umbra-no,.umbra-say')) x.remove(); },
   };
 }

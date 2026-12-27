@@ -15,6 +15,7 @@ import { cleanLink } from '../../lib/clean.js';
 import { fake } from '../../lib/fake.js';
 import { engine } from '../../lib/search.js';
 import { watchFake } from './fake.js';
+import { scared, wasScared } from './scare.js';
 import { openLink, whereTo } from './linkcheck.js';
 import { pasteAsk, pasted } from './paste.js';
 import { firstLook, incognito, startIncognito, stopIncognito, watchIncognito } from './incognito.js';
@@ -117,7 +118,8 @@ const page = {
   // keep: the link or site you ticked "remember this" for. An IP grabber only gets your address after your yes.
   // Remembering writes all rules again. You do not have to wait for that.
   async chosen(m, s) { if (fake(m.host) || !await chosen(m.host, s.tab.id)) return false; await allowOnce(m.host, s.tab.id, m.origin, true); return true; },
-  async anyway(m, s) { await allowOnce(m.host, s.tab.id, m.keep ? '' : m.origin, m.ad); if (m.keep && m.fake) await change(c => { if (!c.fakeOk.includes(m.keep)) c.fakeOk.push(m.keep); }); else if (m.keep) remember(m.keep, true).catch(() => {}); },
+  async anyway(m, s) { await allowOnce(m.host, s.tab.id, m.keep ? '' : m.origin, m.ad); if (m.keep && m.scare) { await change(c => { if (!c.scareOk.includes(m.keep)) c.scareOk.push(m.keep); }); await applyScripts(); } else if (m.keep && m.fake) await change(c => { if (!c.fakeOk.includes(m.keep)) c.fakeOk.push(m.keep); }); else if (m.keep) remember(m.keep, true).catch(() => {}); },
+  scared: m => wasScared(m.host),
   async refuse(m) { await remember(m.keep, false); },
 };
 const noHitsHere = async () => (await api.storage.session.get('noHits')).noHits ?? [], noChannelsHere = async () => (await api.storage.session.get('noChannels')).noChannels ?? [], YT = /(^|\.)youtube\.com$/;
@@ -155,7 +157,7 @@ const content = {
   place: (m, s) => askPlace(s),
   async where(m, s) { await answer(m, s); },
   async adskip() { count('y'); },
-  first: (m, s) => firstLook(m.empty, s), paste: pasteAsk, pasted, openLink, async closed() {},
+  first: (m, s) => firstLook(m.empty, s), paste: pasteAsk, pasted, scare: scared, openLink, async closed() {},
   async found(m, s) { const t = await tab(s.tab.id); if (t && !s.frameId) t.found = m.n === null ? undefined : { n: +m.n || 0, off: CATS.filter(c => m.off?.includes?.(c)) }; },
   async segments(m) {
     const c = await getCfg(); if (!isOn(c) || !c.yt.sponsor || !/^[0-9a-f]{4}$/.test(m.prefix)) return [];

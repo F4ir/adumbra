@@ -93,9 +93,9 @@ import { tell } from './tell.js';
   addEventListener('yt-navigate-finish', nav, true); nav();
   // You change a setting while YouTube is open: it counts at once, without loading the page again.
   chrome.storage.onChanged.addListener(async (c, area) => {
-    if (area !== 'local' || !c.cfg) return; const x = await tell({ what: 'yt' }); if (!x) return; const { on, rules, ...rest } = x, had = cfg.sponsor, was = JSON.stringify([cfg.parts, cfg.length]), names = [cfg.voice, cfg.titles].join(); Object.assign(cfg, rest);
+    if (area !== 'local' || !c.cfg) return; const x = await tell({ what: 'yt' }); if (!x) return; const { on, rules, ...rest } = x, had = cfg.sponsor, was = JSON.stringify([cfg.parts, cfg.length, cfg.nl]), names = [cfg.voice, cfg.titles].join(); Object.assign(cfg, rest);
     const css = look(); if (st.textContent !== css) { st.textContent = css; dispatchEvent(new Event('resize')); } pass(); checked = ''; extra?.again(names !== [cfg.voice, cfg.titles].join());
-    if (!loadedOff && (had !== cfg.sponsor || was !== JSON.stringify([cfg.parts, cfg.length]))) skip.again(had);
+    if (!loadedOff && (had !== cfg.sponsor || was !== JSON.stringify([cfg.parts, cfg.length, cfg.nl]))) skip.again(had);
   });
   const timer = setInterval(tick, 250);
 })();

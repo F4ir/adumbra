@@ -51,6 +51,7 @@ Most ad blockers keep their best parts for a paid version, or let some ads throu
 **Fake sites and tricks**
 - An address that looks like a well-known site, such as dlscord.com, gets a warning before you type your password there. Umbra compares the address on your own computer, nothing is sent.
 - A fake captcha that puts a command on your clipboard and asks you to press Windows + R does not get its way. Umbra stops the copying and asks you first. Sites where programmers copy commands, such as GitHub, just work.
+- A page that says your computer has a virus and that you have to call "Microsoft" is closed off before it fills your screen or locks your keyboard. Umbra looks at what the page says and what it does together, on your own computer. So films, games and articles about these pages just work.
 - Right-click a link and choose "Where does this link go?" to see where it ends up, without opening it.
 
 **Incognito mode in your normal browser**
@@ -67,7 +68,7 @@ Most ad blockers keep their best parts for a paid version, or let some ads throu
 **YouTube**
 - No ads before, during or next to videos.
 - Skips sponsor segments right when they start, using [SponsorBlock](https://sponsor.ajay.app). You see them in colour on the bar of the video. Go back into one and you get a button instead.
-- Intros, credits, self promotion, "do not forget to subscribe" and the best moment of the video get a button too. For every kind you choose: skip it, show a button, only the colour, or nothing. The menu shows if viewers marked anything in the video you are watching.
+- Intros, credits, self promotion, "do not forget to subscribe" get a button too. The best moment of the video is a pink spot on the bar. For every kind you choose: skip it, show a button, only the colour, or nothing. The menu shows if viewers marked anything in the video you are watching.
 - Hide Shorts, comments or suggestions, pick a fixed video quality, and allow ads for creators you like.
 - More to turn on in the settings:
   - **Original sound and title.** No computer voice in your language over a video, and no translated titles.
@@ -148,6 +149,7 @@ Download `Umbra-Firefox.zip`, unpack it and open `start-here.html` in Firefox. F
 ## What it cannot do
 
 - A fake site with a completely different name does not look like anything, so Umbra only knows it when it is on a list. Always check the address before you sign in.
+- A fake virus screen that is one big picture, without real text, is not recognised. The same goes for languages other than Dutch, English, German and French.
 - Every website you open sees your IP address, that is how the internet works. An IP grabber on an unknown, normal-looking domain cannot be recognised before you open it. If you do not trust a link, do not open it. A VPN hides your address everywhere.
 - Umbra turns off connecting to sites in advance, because that alone already shows your IP address. Pages may open a fraction later. It goes back to normal when you turn IP grabbers off in the settings.
 
@@ -221,6 +223,8 @@ The tests open a real Edge, Chrome or Firefox. On Windows, start with `node test
 | `test/again.mjs` | Do you get it every time, also when the fake site sends you on? |
 | `test/skip.mjs` | Are the parts of a YouTube video that viewers marked skipped? |
 | `test/paste.mjs` | Can a page put a command on your clipboard without you knowing? |
+| `test/scare.mjs` | Do you get away from a fake virus screen, and do films, games and articles just work? |
+| `test/scarewords.mjs` | Are the words of a fake virus screen recognised, and those of normal pages left alone? |
 | `test/words.mjs` | Are fake addresses and commands recognised, and normal ones left alone? |
 | `test/whereto.mjs` | Does the link check give the right answer without opening the link? |
 | `test/update.mjs` | Do pages that were open during an update stay quiet? |

@@ -27,7 +27,7 @@ export const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()
 const defaults = {
   on: true, pauseUntil: 0, groups: {}, off: [], soft: [], dark: [], unlock: [], autoplay: false,
   yt: { on: true, skip: true, sponsor: true, parts: cleanParts(), length: false, shorts: false, quality: '', noNext: false, awake: true, comments: false, focus: false, voice: false, votes: false, titles: false, block: false, loop: false }, channels: [], noChannels: [],
-  cookies: true, popups: true, windows: true, pops: [], gpc: true, links: true, notify: true, webrtc: false, thirdParty: false, warn: true, grab: true, grabOk: [], grabNo: [], fake: true, fakeOk: [], paste: true, pasteOk: [], loc: true, locYes: [], locNo: [], hits: false, noHits: [], logins: false, picture: false, twitch: false,
+  cookies: true, popups: true, windows: true, pops: [], gpc: true, links: true, notify: true, webrtc: false, thirdParty: false, warn: true, grab: true, grabOk: [], grabNo: [], fake: true, fakeOk: [], paste: true, pasteOk: [], scare: true, scareOk: [], loc: true, locYes: [], locNo: [], hits: false, noHits: [], logins: false, picture: false, twitch: false,
   badge: true, updates: true, tellNew: true, filters: '', lists: [],
   theme: 'dark', accent: 'violet', lang: '', welcomed: false,
 };
@@ -37,7 +37,7 @@ const okLink = x => typeof x === 'string' && x.length < 2000 && okHost(x.split('
 const list = (v, ok) => Array.isArray(v) ? [...new Set(v)].filter(ok) : [], isObj = v => !!v && typeof v === 'object' && !Array.isArray(v), text = v => typeof v === 'string';
 const same = (d, v) => { const o = { ...d }; if (isObj(v)) for (const k in d) if (typeof v[k] === typeof d[k] && Array.isArray(v[k]) === Array.isArray(d[k])) o[k] = v[k]; return o; };
 const CHECK = {
-  ...Object.fromEntries(['off', 'soft', 'dark', 'unlock', 'pops', 'locYes', 'locNo', 'fakeOk', 'pasteOk'].map(k => [k, v => list(v, okHost)])),
+  ...Object.fromEntries(['off', 'soft', 'dark', 'unlock', 'pops', 'locYes', 'locNo', 'fakeOk', 'pasteOk', 'scareOk'].map(k => [k, v => list(v, okHost)])),
   // Only "com" would take nearly everything away.
   noHits: v => list(v, h => okHost(h) && cleanHost(h) === h && h.includes('.')),
   grabOk: v => list(v, okLink), grabNo: v => list(v, okLink),

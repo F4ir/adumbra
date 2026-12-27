@@ -15,7 +15,7 @@ const OURS = '.umbra-bar,.umbra-seg,.umbra-skip,.umbra-toast,.umbra-time';
 
 /** cfg: the YouTube settings, player: the player on screen, videoId: the video in the address, busy: an ad is playing, still: a part is being repeated, then nothing is skipped, found: tells the menu what is known. */
 export function parts({ cfg, player, videoId, busy, found, still = () => false }) {
-  const $ = (s, r = document) => r.querySelector(s), names = NAMES[cfg.nl ? 'nl' : 'en'], mode = s => cfg.parts[s.c], clean = (what = OURS) => { for (const x of document.querySelectorAll(what)) x.remove(); };
+  const $ = (s, r = document) => r.querySelector(s), names = new Proxy({}, { get: (_, k) => NAMES[cfg.nl ? 'nl' : 'en'][k] }), mode = s => cfg.parts[s.c], clean = (what = OURS) => { for (const x of document.querySelectorAll(what)) x.remove(); };
   let known = [], segs = [], many = 0, dead = false, id = '?', last = '', tries = 0, tried = '', bar = null, drawn = '', button = null, on = null, since = 0, soon = 0, toastT = 0;
   clean();
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
@@ -65,6 +65,8 @@ export function parts({ cfg, player, videoId, busy, found, still = () => false }
       button.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); if (s.poi) { v.currentTime = s.a; hide(); } else jump([s], v); v.play().catch(() => {}); });
       p.append(button); p.classList.toggle('umbra-small', p.offsetWidth < 480);
     }
+    // The best moment: a few seconds, and then it does not come back when you move your mouse.
+    if (s.poi && Date.now() - since > 6000) { s.done = true; hide(); return; }
     // After a few seconds only together with the controls of the player.
     button.classList.toggle('umbra-old', Date.now() - since > 4000);
   };
@@ -91,7 +93,7 @@ export function parts({ cfg, player, videoId, busy, found, still = () => false }
       const list = [first]; let end = first.b; for (const s of good) if (s !== first && s.a <= end + .5 && s.b > now && auto(s)) { list.push(s); end = Math.max(end, s.b); }
       jump(list, v); toast(list, v); return;
     }
-    const small = here.sort((x, y) => (x.b - x.a) - (y.b - y.a))[0], best = good.find(s => s.poi && mode(s) === 'button' && now < s.a - 2), s = small ?? best;
+    const small = here.sort((x, y) => (x.b - x.a) - (y.b - y.a))[0], best = good.find(s => s.poi && mode(s) === 'show' && !s.done && now < s.a - 2), s = small ?? best;
     if (s && !location.pathname.startsWith('/shorts/') && !mini()) show(s, v); else hide();
     // Right on time, so you do not hear the first word.
     const next = v.paused ? null : good.find(s => s.a > now && auto(s)), left = next ? (next.a - now) / (v.playbackRate || 1) * 1000 : 1e9; if (left < 300) { clearTimeout(soon); soon = setTimeout(tick, left + 8); }
