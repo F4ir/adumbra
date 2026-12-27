@@ -27,10 +27,12 @@ Most ad blockers keep their best parts for a paid version, or let some ads throu
 - Pop-ups and windows a site opens by itself. Links you click, signing in and paying keep working.
 - Redirects to ad sites, also through a detour. Do you go to such a site yourself? Then it just opens.
 - Sites hardly notice there is a blocker, so you rarely get asked to turn it off.
+- Login walls: "log in to see more" on Instagram, Facebook, Pinterest, X, LinkedIn and others can go away. Turn it on in the settings. You only see what the site already loaded.
 
 **Search results**
 - Tired of the same site in every search? Turn this on in the settings, point at a result in Google, Bing or DuckDuckGo and click the eye next to it. You will not see that site there again. A line above the results says how many are hidden, and you can always bring them back.
 - AI overviews and AI buttons can go too, also when your Google is not in English. That is a switch in the settings.
+- Google Images can get its button back that opens the picture itself, next to "Visit". Also a switch in the settings.
 
 **IP grabbers**
 - Someone sends you a link, you click it, and they have your IP address. Umbra stops links like Grabify and IPLogger before your browser connects to them.
@@ -67,6 +69,16 @@ Most ad blockers keep their best parts for a paid version, or let some ads throu
 - Skips sponsor segments right when they start, using [SponsorBlock](https://sponsor.ajay.app). You see them in colour on the bar of the video. Go back into one and you get a button instead.
 - Intros, credits, self promotion, "do not forget to subscribe" and the best moment of the video get a button too. For every kind you choose: skip it, show a button, only the colour, or nothing. The menu shows if viewers marked anything in the video you are watching.
 - Hide Shorts, comments or suggestions, pick a fixed video quality, and allow ads for creators you like.
+- More to turn on in the settings:
+  - **Original sound and title.** No computer voice in your language over a video, and no translated titles.
+  - **Block channels.** Point at a video and click the eye. You will not see that channel any more on your home page, in search results and next to videos.
+  - **Dislikes are back.** An estimate by [Return YouTube Dislike](https://returnyoutubedislike.com).
+  - **Honest titles and pictures.** Clickbait makes way for a title by viewers and a normal picture from the video, using [DeArrow](https://dearrow.ajay.app). Only for videos somebody filled in there.
+  - **Repeat a part.** Click at the start and at the end, and that part keeps playing.
+
+**Twitch (beta)**
+- Ads in live streams. This is still being worked on, so it is off until you turn it on in the settings under Ads. Umbra looks for a connection to the same stream without an ad, and you do not notice the change. If every connection has the ad, it is cut out: you see no ad, but no picture either until it is over, often 15 to 30 seconds.
+- The rules for Twitch update themselves: every 3 hours, and right away when something goes wrong. No new version needed. Umbra only accepts rules signed by the maker. If a stream keeps getting stuck and there are no new rules yet, Umbra leaves Twitch alone for a few hours, so you can keep watching.
 
 **Tools for every site**
 - Video speed from 0.25 to 3, volume up to 400%, and video in a floating window.
@@ -146,8 +158,11 @@ Umbra collects nothing, has no server and no account. The statistics stay in you
 | Where | Why |
 |---|---|
 | The filter lists | New rules, once a day and for YouTube every 3 hours |
-| GitHub | Once a day: is there a new version? You can turn this off. And the new version itself, when you click Update |
-| [SponsorBlock](https://sponsor.ajay.app) | Sponsor segments on YouTube. It gets a small piece of a code, so it cannot tell which video you watch |
+| GitHub | Once a day: is there a new version? You can turn this off. And the new version itself, when you click Update. With ads on Twitch turned on also every 3 hours: are there new rules for Twitch? |
+| [SponsorBlock](https://sponsor.ajay.app) | Sponsor segments on YouTube. It gets a small piece of a code, so it cannot tell which video you watch. The same goes for DeArrow, only when you turn on honest titles |
+| [Return YouTube Dislike](https://returnyoutubedislike.com) | Only when you turn on dislikes. It gets to see which video you open |
+| Twitch itself | Only when you turn on ads on Twitch: a new connection to the stream you are watching |
+| YouTube itself | Only when you turn on original titles: what is the real title of the videos on your screen? |
 | unshorten.me, redirectcheck.org, domainee.dev or microlink.io | Only when you choose Do not allow for an IP grabber, or ask where a link goes. They get to see that link |
 
 More in [PRIVACY.md](PRIVACY.md).
@@ -241,7 +256,8 @@ Try gentle mode for that site first. Still broken, or do you know an IP grabber 
 - [uBlock Origin](https://github.com/gorhill/uBlock) for the engine and many of the lists (GPL 3.0)
 - [EasyList](https://easylist.to), [AdGuard](https://github.com/AdguardTeam/AdguardFilters) and [malware-filter](https://gitlab.com/malware-filter) for their filter lists
 - [autoconsent](https://github.com/duckduckgo/autoconsent) by DuckDuckGo for refusing cookie notices (MPL 2.0)
-- [SponsorBlock](https://sponsor.ajay.app) for the sponsor segments
+- [SponsorBlock](https://sponsor.ajay.app) for the sponsor segments, and [DeArrow](https://dearrow.ajay.app) for the honest titles
+- [Return YouTube Dislike](https://returnyoutubedislike.com) for the number of dislikes
 - [DeGrabify](https://github.com/JonasLong/DeGrabify) for the list of Grabify addresses (CC0)
 
 ## License

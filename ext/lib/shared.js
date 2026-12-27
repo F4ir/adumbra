@@ -1,4 +1,5 @@
 // Small helpers used by every part of the extension.
+import { cleanChannels } from './channels.js';
 import { cleanParts } from './parts.js';
 export const api = globalThis.browser ?? globalThis.chrome;
 // Private windows get a copy of Umbra of their own, otherwise the browser does not show the warning page there. The normal copy does the shared work: updates and settings of the browser.
@@ -23,8 +24,8 @@ export const day = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()
 
 const defaults = {
   on: true, pauseUntil: 0, groups: {}, off: [], soft: [], dark: [], unlock: [], autoplay: false,
-  yt: { on: true, skip: true, sponsor: true, parts: cleanParts(), length: false, shorts: false, quality: '', noNext: false, awake: true, comments: false, focus: false }, channels: [],
-  cookies: true, popups: true, windows: true, pops: [], gpc: true, links: true, notify: true, webrtc: false, thirdParty: false, warn: true, grab: true, grabOk: [], grabNo: [], fake: true, fakeOk: [], paste: true, pasteOk: [], loc: true, locYes: [], locNo: [], hits: false, noHits: [],
+  yt: { on: true, skip: true, sponsor: true, parts: cleanParts(), length: false, shorts: false, quality: '', noNext: false, awake: true, comments: false, focus: false, voice: false, votes: false, titles: false, block: false, loop: false }, channels: [], noChannels: [],
+  cookies: true, popups: true, windows: true, pops: [], gpc: true, links: true, notify: true, webrtc: false, thirdParty: false, warn: true, grab: true, grabOk: [], grabNo: [], fake: true, fakeOk: [], paste: true, pasteOk: [], loc: true, locYes: [], locNo: [], hits: false, noHits: [], logins: false, picture: false, twitch: false,
   badge: true, updates: true, tellNew: true, filters: '', lists: [],
   theme: 'dark', accent: 'violet', lang: '', welcomed: false,
 };
@@ -41,6 +42,7 @@ const CHECK = {
   groups: v => Object.fromEntries(Object.entries(isObj(v) ? v : {}).filter(x => typeof x[1] === 'boolean')),
   yt: v => { const o = same(defaults.yt, v); o.parts = cleanParts(isObj(v?.parts) ? v.parts : null, v?.cats); if (!/^(hd\d+)?$/.test(o.quality)) o.quality = ''; return o; },
   channels: v => list(v, x => isObj(x) && text(x.id) && text(x.name)),
+  noChannels: cleanChannels,
   lists: v => { const seen = new Set(); return list(v, x => isObj(x) && text(x.url) && /^https?:\/\/./.test(x.url) && !seen.has(x.url) && seen.add(x.url)).map(x => ({ url: x.url, name: text(x.name) ? x.name : x.url, on: x.on !== false, count: +x.count || 0, time: +x.time || 0 })); },
   pauseUntil: v => v > 0 && v < Date.now() + 2 * 864e5 ? +v : 0, theme: v => ['dark', 'light', 'auto'].includes(v) ? v : 'dark', lang: v => ['nl', 'en'].includes(v) ? v : '',
 };

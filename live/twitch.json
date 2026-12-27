@@ -1,0 +1,25 @@
+{
+ "n": 1,
+ "rules": {
+  "ads": [
+   "twitch-stitched-ad",
+   "stitched-ad-",
+   "X-TV-TWITCH-AD"
+  ],
+  "live": [
+   "live"
+  ],
+  "list": "https://usher.ttvnw.net/",
+  "path": "/channel/hls/",
+  "worker": [
+   "ivs",
+   "wasmworker"
+  ],
+  "ticket": "https://gql.twitch.tv/gql",
+  "ask": "PlaybackAccessToken",
+  "field": "streamPlaybackAccessToken",
+  "types": [],
+  "off": false
+ },
+ "sig": "botbuXytIiSZOi1Hpq0bFJUO9aJzXJzjr1Ge7UlrjgIENW1So6/4ATfYjDlkgZ57t5GB4n60veGxibR8q8KDSQ=="
+}

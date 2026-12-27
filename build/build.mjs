@@ -73,7 +73,7 @@ const texts = {};
 await Promise.all(groups.map(async g => { texts[g.id] = await Promise.all(g.urls.map(async url => ({ url, text: await getList(url) }))); }));
 
 // The parts that the version for the store does not have. What is left in their place does nothing.
-const LEFT = /[\\/]ext[\\/](src[\\/]bg[\\/](self|version|incognito)|src[\\/]ui[\\/]video|lib[\\/](folder|renew|links))\.js$/, KEEP = { DONATE: s => s.match(/export const DONATE = .*/)[0], NEWEST: () => `export const NEWEST = '';`, DOWNLOAD: () => `export const DOWNLOAD = '';` };
+const LEFT = /[\\/]ext[\\/](src[\\/]bg[\\/](self|version|incognito|twitch)|src[\\/]ui[\\/]video|lib[\\/](folder|renew|links))\.js$/, KEEP = { DONATE: s => s.match(/export const DONATE = .*/)[0], NEWEST: () => `export const NEWEST = '';`, DOWNLOAD: () => `export const DOWNLOAD = '';` };
 const without = { name: 'without', setup(b) { b.onLoad({ filter: LEFT }, a => { const s = fs.readFileSync(a.path, 'utf8'); return { contents: [...s.matchAll(/^export (?:async )?(?:const|function) (\w+)/gm)].map(([, n]) => KEEP[n]?.(s) ?? `export const ${n} = async () => null;`).join('\n'), loader: 'js' }; }); } };
 async function make(target) {
   const firefox = target === 'firefox', store = target === 'store';
@@ -152,7 +152,7 @@ async function make(target) {
     esbuild.build({ ...common, entryPoints: [src('bg/main.js')], outfile: path.join(out, 'bg.js'), format: 'esm' }),
     esbuild.build({ ...common, entryPoints: [src('compile.js')], outfile: path.join(out, 'compile.js'), format: 'esm' }),
     esbuild.build({ ...common, entryPoints: { popup: src('ui/popup.js'), options: src('ui/options.js'), blocked: src('ui/blocked.js'), start: src('ui/start.js') }, outdir: out, format: 'iife' }),
-    esbuild.build({ ...common, entryPoints: { cosmetic: src('content/cosmetic.js'), picker: src('content/picker.js'), youtube: src('content/youtube.js'), dpg: src('content/dpg.js'), links: src('content/links.js'), results: src('content/results.js'), privacy: src('content/privacy.js'), notify: src('content/notify.js'), unlock: src('content/unlock.js'), autoplay: src('content/autoplay.js'), clicks: src('content/clicks.js'), geo: src('content/geo.js'), geoask: src('content/geoask.js'), windows: src('content/windows.js'), paste: src('content/paste.js'), pasteask: src('content/pasteask.js'), first: src('content/first.js') }, outdir: path.join(out, 'content'), format: 'iife' }),
+    esbuild.build({ ...common, entryPoints: { cosmetic: src('content/cosmetic.js'), picker: src('content/picker.js'), youtube: src('content/youtube.js'), dpg: src('content/dpg.js'), links: src('content/links.js'), results: src('content/results.js'), logins: src('content/logins.js'), picture: src('content/picture.js'), twitch: src('content/twitch.js'), twitchsay: src('content/twitchsay.js'), privacy: src('content/privacy.js'), notify: src('content/notify.js'), unlock: src('content/unlock.js'), autoplay: src('content/autoplay.js'), clicks: src('content/clicks.js'), geo: src('content/geo.js'), geoask: src('content/geoask.js'), windows: src('content/windows.js'), paste: src('content/paste.js'), pasteask: src('content/pasteask.js'), first: src('content/first.js') }, outdir: path.join(out, 'content'), format: 'iife' }),
   ]);
   // After an update a page that was still open keeps its old scripts. Those may not fill the error list.
   const quiet = (s, n) => { const x = s.split('chrome.runtime.sendMessage('); if (x.length !== n + 1) throw new Error('other messages than expected: ' + (x.length - 1)); return x.join('(async m => { try { return await chrome.runtime.sendMessage(m); } catch { } })('); };
@@ -178,7 +178,7 @@ async function make(target) {
   w('manifest.json', JSON.stringify(m, null, 2));
   w('LICENSE', fs.readFileSync(path.join(V, 'ubo/LICENSE.txt')));
   if (store) {
-    for (const f of ['start-here.html', 'start.js', 'content/dark.css', 'content/unlock.css', 'content/unlock.js', 'content/first.js']) fs.rmSync(path.join(out, f), { force: true });
+    for (const f of ['start-here.html', 'start.js', 'content/dark.css', 'content/unlock.css', 'content/unlock.js', 'content/first.js', 'content/picture.js', 'content/twitch.js', 'content/twitchsay.js']) fs.rmSync(path.join(out, f), { force: true });
     m.permissions = m.permissions.filter(p => !['browsingData', 'cookies'].includes(p)); w('manifest.json', JSON.stringify(m, null, 2));
   }
   // With this an update knows which files are its own.

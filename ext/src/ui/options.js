@@ -6,12 +6,13 @@ import { inside, keep, kept, may, own, replace } from '../../lib/folder.js';
 import { fetchNew } from '../../lib/renew.js';
 import { accents, eclipse, h, icon, look, s, send, toggle } from './base.js';
 
-let cfg, info, full = [], dyn, version, news, ytInfo, stats, query = '', days = 30, table = false, notes = {}, draft = null, welcome = false;
+let cfg, info, full = [], dyn, version, news, ytInfo, twInfo, stats, query = '', days = 30, table = false, notes = {}, draft = null, welcome = false;
 const PAGES = [['home', 'home'], ['block', 'shield', 'in_block'], ['calm', 'calm'], ['privacy', 'lock'], ['yt', 'play'], ['sites', 'globe', 'in_own'], ['rules', 'wand'], ['look', 'look'], ['app', 'reload']];
 const now = () => { const p = location.hash.slice(1); return PAGES.some(x => x[0] === p) ? p : 'home'; };
 const set = async c => { cfg = await send({ what: 'set', cfg: c }); if (c.groups || 'on' in c) { const x = (await send({ what: 'get', full: true })).full; if (x.length !== full.length) { full = x; draw(); } } };
 const opt = (title, hint, ctl) => h('.opt', h('div', h('b', title), hint ? h('p', hint) : null), ctl);
-const flip = (key, title, hint) => opt(title, hint, toggle(cfg[key], title, async v => { await set({ [key]: v }); }));
+// Something that is still being worked on gets a badge behind its name.
+const flip = (key, title, hint, beta) => opt(beta ? [title, h('span.beta', 'Beta')] : title, hint, toggle(cfg[key], beta ? title + ', beta' : title, async v => { await set({ [key]: v }); }));
 const groupOn = id => cfg.groups[id] ?? info.groups.find(g => g.id === id).on;
 const group = (id, title, hint) => opt(title, hint, toggle(groupOn(id), title, async v => { await set({ groups: { [id]: v } }); }));
 const say = (key, text, cls = '') => { notes[key] = [text, cls]; const el = document.querySelector(`[data-msg=${key}]`); if (el) { el.textContent = text; el.className = 'msg ' + cls; } };
@@ -55,14 +56,15 @@ const top = p => [h('h1', t['nav_' + p]), h('p.lead', t['t_' + p])];
 const opts = (title, hint, ...rows) => h('.card.opts', h('h2', title), hint ? h('p.under', hint) : null, rows);
 const pageBlock = () => [
   ...top('block'),
-  opts(t.c_ads, '', group('ads', t.ads, t.adsH), opt(t.popupwin, t.popupwinH, toggle(cfg.popups && cfg.windows, t.popupwin, v => set({ popups: v, windows: v })))),
+  opts(t.c_ads, '', group('ads', t.ads, t.adsH), opt(t.popupwin, t.popupwinH, toggle(cfg.popups && cfg.windows, t.popupwin, v => set({ popups: v, windows: v }))), STORE ? null : flip('twitch', t.twitch, t.twitchH, true)),
+  !STORE && cfg.twitch ? status('tw', twInfo, 'tw') : null,
   h('.card', h('h2', t.g_lang), h('p', t.g_langH), h('.chips', h('button.chip', { type: 'button', 'aria-pressed': String(groupOn('ads')), disabled: true, title: t.l_enH }, t.l_en), info.groups.filter(g => g.lang).map(g => h('button.chip', { type: 'button', 'aria-pressed': String(groupOn(g.id)), onclick: async () => { await set({ groups: { [g.id]: !groupOn(g.id) } }); draw(); } }, t['l_' + g.id])))),
 ];
 const pageCalm = () => [
   ...top('calm'),
-  opts(t.c_look, '', flip('cookies', t.cookies, t.cookiesH), group('popups', t.popups, t.popupsH), opt(t.notify, t.notifyH, toggle(cfg.notify, t.notify, v => set({ notify: v, groups: { notify: v } })))),
+  opts(t.c_look, '', flip('cookies', t.cookies, t.cookiesH), flip('logins', t.logins, t.loginsH), group('popups', t.popups, t.popupsH), opt(t.notify, t.notifyH, toggle(cfg.notify, t.notify, v => set({ notify: v, groups: { notify: v } })))),
   opts(t.c_parts, t.c_partsH, flip('autoplay', t.autoplay, t.autoplayH), group('social', t.social, t.socialH), group('chat', t.chat, t.chatH)),
-  opts(t.c_search, '', flip('hits', t.results, t.resultsH), group('ai', t.ai, t.aiH)),
+  opts(t.c_search, '', flip('hits', t.results, t.resultsH), STORE ? null : flip('picture', t.picture, t.pictureH), group('ai', t.ai, t.aiH)),
 ];
 const pagePrivacy = () => [
   ...top('privacy'),
@@ -71,12 +73,12 @@ const pagePrivacy = () => [
   opts(t.c_more, t.c_moreH, flip('webrtc', t.webrtc, t.webrtcH), flip('thirdParty', t.third, t.thirdH)),
 ];
 const ago = x => { const m = Math.round((Date.now() - x) / 6e4), f = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }); return m < 2 ? t.justNow : m < 60 ? f.format(-m, 'minute') : m < 2880 ? f.format(-Math.round(m / 60), 'hour') : f.format(-Math.round(m / 1440), 'day'); };
-// Does YouTube work, and what did Umbra repair by itself?
-function ytStatus() {
-  const y = ytInfo ?? {}, calm = y.calm > Date.now(), last = Math.max(y.stuck ?? 0, y.ad ?? 0), state = calm ? 'Calm' : last > (y.ok ?? 0) ? 'Fix' : y.ok ? 'Good' : 'Wait';
-  const lines = [[t.stOk, y.ok], [t.stCheck, y.checked], [t.stNew, y.changed], [t.stTrouble, last || 0]].filter(x => x[1]);
-  return h('.card', h('.head', { style: 'margin-bottom:4px' }, h('h2.state' + (calm || state === 'Fix' ? '.calm' : ''), t['st' + state]), h('button.btn', { type: 'button', onclick: async e => { e.currentTarget.disabled = true; say('yt', t.updBusy); let good = true; try { await send({ what: 'ytNow' }); } catch { good = false; } await refresh(); say('yt', good ? t.stDone : t.updBad, good ? 'ok' : 'bad'); } }, icon('reload'), t.stNow)),
-    h('p.mut', calm ? t.stCalmH : state === 'Fix' ? t.stFixH : t.stGoodH), lines.length ? h('.facts2', { style: 'margin-top:12px' }, lines.map(([n, v]) => h('div', h('b', ago(v)), h('span', n)))) : null, msg('yt'));
+// Does YouTube or Twitch work, and what did Umbra repair by itself?
+function status(id, info, words) {
+  const x = k => t[words + k] ?? t['st' + k], y = info ?? {}, calm = y.calm > Date.now() || y.off, last = Math.max(y.stuck ?? 0, y.ad ?? 0), state = calm ? 'Calm' : last > (y.ok ?? 0) ? 'Fix' : y.ok ? 'Good' : 'Wait';
+  const lines = [[x('Ok'), y.ok], [t.stCheck, y.checked], [t.stNew, y.changed], [t.stTrouble, last || 0]].filter(x => x[1]);
+  return h('.card', h('.head', { style: 'margin-bottom:4px' }, h('h2.state' + (calm || state === 'Fix' ? '.calm' : ''), x(state)), h('button.btn', { type: 'button', onclick: async e => { e.currentTarget.disabled = true; say(id, t.updBusy); let good = true; try { await send({ what: id + 'Now' }); } catch { good = false; } await refresh(); say(id, good ? t.stDone : t.updBad, good ? 'ok' : 'bad'); } }, icon('reload'), t.stNow)),
+    h('p.mut', calm ? x('CalmH') : state === 'Fix' ? x('FixH') : x('GoodH')), lines.length ? h('.facts2', { style: 'margin-top:12px' }, lines.map(([n, v]) => h('div', h('b', ago(v)), h('span', n)))) : null, msg(id));
 }
 function pageYt() {
   const yt = (k, title, hint) => opt(title, hint, toggle(cfg.yt[k], title, async v => { await set({ yt: { [k]: v } }); draw(); }));
@@ -84,8 +86,10 @@ function pageYt() {
     h('h1', t.nav_yt),
     opts(t.c_yt, '', yt('on', t.ytOn, t.ytOnH), cfg.yt.on ? [yt('skip', t.ytSkip, t.ytSkipH), yt('sponsor', t.sponsor, t.sponsorH)] : null),
     cfg.yt.on && cfg.yt.sponsor ? opts(t.cats, t.catsH, CATS.map(c => h('.opt', h('i.dot', { style: 'background:' + PARTS[c][0] }), h('div', h('b', t['cat_' + c])), h('select', { 'aria-label': t['cat_' + c], onchange: e => set({ yt: { parts: { ...cfg.yt.parts, [c]: e.target.value } } }) }, modesOf(c).map(m => h('option', { value: m, selected: cfg.yt.parts[c] === m }, t['md_' + m]))))), yt('length', t.length, t.lengthH)) : null,
-    cfg.yt.on ? [ytStatus(), STORE ? null : opts(t.watch, '', opt(t.quality, t.qualityH, seg([['', t.qAuto], ['hd720', '720p'], ['hd1080', '1080p'], ['hd1440', '1440p'], ['hd2160', '4K']], cfg.yt.quality, async v => { await set({ yt: { quality: v } }); draw(); })), yt('noNext', t.noNext, t.noNextH), yt('awake', t.awake, t.awakeH)),
-      opts(t.c_hide, '', yt('shorts', t.shorts, t.shortsH), yt('comments', t.comments, t.commentsH), yt('focus', t.focus, t.focusH))] : null,
+    cfg.yt.on ? [status('yt', ytInfo, 'st'), STORE ? null : opts(t.watch, '', opt(t.quality, t.qualityH, seg([['', t.qAuto], ['hd720', '720p'], ['hd1080', '1080p'], ['hd1440', '1440p'], ['hd2160', '4K']], cfg.yt.quality, async v => { await set({ yt: { quality: v } }); draw(); })), yt('noNext', t.noNext, t.noNextH), yt('awake', t.awake, t.awakeH), yt('loop', t.loop, t.loopH)),
+      opts(t.c_real, '', STORE ? null : yt('voice', t.voice, t.voiceH), yt('titles', t.titles, t.titlesH), STORE ? null : yt('votes', t.votes, t.votesH)),
+      opts(t.c_hide, '', yt('block', t.block, t.blockH), yt('shorts', t.shorts, t.shortsH), yt('comments', t.comments, t.commentsH), yt('focus', t.focus, t.focusH))] : null,
+    cfg.noChannels.length ? h('.card', h('h2', t.noCh), h('p', cfg.yt.on && cfg.yt.block ? t.noChH : t.noChOff), h('.items', cfg.noChannels.map(c => h('.item', h('span', c.name), h('button.btn.bare', { type: 'button', onclick: async () => { await set({ noChannels: cfg.noChannels.filter(x => x.id !== c.id || x.name !== c.name) }); draw(); } }, t.remove))))) : null,
     h('.card', h('h2', t.channels), h('p', t.channelsH), cfg.channels.length ? h('.items', cfg.channels.map(c => h('.item', h('span', c.name), h('button.btn.bare', { type: 'button', onclick: async () => { await set({ channels: cfg.channels.filter(x => x.id !== c.id) }); draw(); } }, t.remove)))) : h('p.empty', t.channelsNone)),
   ];
 }
@@ -179,7 +183,7 @@ function draw() {
     h('.power', h('span', on ? t.masterOn : cfg.on ? t.paused : t.masterOff), toggle(on, t.master, async v => { await set({ on: v, pauseUntil: 0 }); draw(); })), h('.by', 'made by F4ir', DONATE ? [' · ', h('button.link', { type: 'button', onclick: donate }, t.give)] : null)), body(p)));
   scrollTo(0, y); if (typing) { search.focus(); search.setSelectionRange(query.length, query.length); }
 }
-async function refresh() { ({ cfg, info, dyn, version, news, full, yt: ytInfo } = await send({ what: 'get', full: true })); if (now() === 'home') stats = (await send({ what: 'stats' })) ?? undefined; if (stats && !stats.total) stats = undefined; draw(); }
+async function refresh() { ({ cfg, info, dyn, version, news, full, yt: ytInfo, tw: twInfo } = await send({ what: 'get', full: true })); if (now() === 'home') stats = (await send({ what: 'stats' })) ?? undefined; if (stats && !stats.total) stats = undefined; draw(); }
 addEventListener('hashchange', async () => { notes = {}; query = ''; scrollTo(0, 0); await refresh(); });
 // Something changed somewhere else, in the menu or in a second window: work on with that, so nothing gets lost.
 chrome.storage.onChanged.addListener((x, area) => {

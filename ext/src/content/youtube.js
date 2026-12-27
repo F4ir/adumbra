@@ -1,4 +1,5 @@
 // YouTube: the lists remove ads from the video data. This is the safety net on top, plus sponsors, Shorts and channels.
+import { css as moreCss, more } from './more.js';
 import { css as partsCss, parts } from './parts.js';
 import { tell } from './tell.js';
 (async () => {
@@ -43,7 +44,7 @@ import { tell } from './tell.js';
     if (cfg.shorts) css.push('ytd-reel-shelf-renderer,ytd-rich-shelf-renderer[is-shorts],ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),grid-shelf-view-model:has(a[href^="/shorts/"]),ytd-guide-entry-renderer:has(a[title="Shorts"]),ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]),ytd-mini-guide-entry-renderer[aria-label="Shorts"],yt-tab-shape[tab-title="Shorts"],ytm-reel-shelf-renderer,ytm-pivot-bar-item-renderer:has(.pivot-shorts),ytd-video-renderer:has(a[href^="/shorts/"]),ytd-rich-item-renderer:has(a[href^="/shorts/"]),yt-lockup-view-model:has(a[href^="/shorts/"]){display:none!important}');
     if (cfg.comments) css.push('ytd-comments,#comments,ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-comments-section"],ytm-comments-entry-point-header-renderer{display:none!important}');
     if (cfg.focus) css.push('#related,ytd-watch-next-secondary-results-renderer,.ytp-ce-element,.ytp-endscreen-content,.ytp-fullscreen-grid,.ytp-suggested-action,.html5-endscreen{display:none!important}');
-    css.push(partsCss);
+    css.push(partsCss, moreCss);
     return css.join('\n'); };
   const st = document.createElement('style'); st.textContent = look();
   const put = () => (document.head ?? document.documentElement)?.append(st); if (document.documentElement) put(); else new MutationObserver((_, o) => { if (document.documentElement) { o.disconnect(); put(); } }).observe(document, { childList: true });
@@ -59,7 +60,7 @@ import { tell } from './tell.js';
   };
   if (top) {
     document.addEventListener(KEY + 'p', e => { try { seen = JSON.parse(e.detail); } catch { return; } if (loadedOff) return; if (seen.stuck) report('stuck'); if (seen.plays && !asked) { asked = ' '; tell({ what: 'fine' }); } });
-    pass = () => document.dispatchEvent(new CustomEvent(KEY + 'c', { detail: JSON.stringify(STORE ? {} : { quality: cfg.quality, next: cfg.noNext, awake: cfg.awake }) }));
+    pass = () => document.dispatchEvent(new CustomEvent(KEY + 'c', { detail: JSON.stringify(STORE ? {} : { quality: cfg.quality, next: cfg.noNext, awake: cfg.awake, voice: cfg.voice }) }));
     pass(); addEventListener('yt-navigate-finish', () => pass(), true);
   }
 
@@ -80,19 +81,20 @@ import { tell } from './tell.js';
     const box = e.closest('tp-yt-paper-dialog, ytd-popup-container > *'); if (box) { box.remove(); $('tp-yt-iron-overlay-backdrop')?.remove(); const v = $('video'); if (v?.paused) v.play().catch(() => {}); }
   };
 
-  const skip = parts({ cfg, player, videoId, busy: p => !!adSince || p.classList.contains('ad-showing') || p.classList.contains('ad-interrupting'), found: (n, off) => { if (top && !loadedOff) tell({ what: 'found', n, off }); } });
+  const busy = p => !!adSince || p.classList.contains('ad-showing') || p.classList.contains('ad-interrupting'), extra = top ? more({ cfg, player, videoId, busy }) : null;
+  const skip = parts({ cfg, player, videoId, busy, still: () => !!extra?.looping(), found: (n, off) => { if (top && !loadedOff) tell({ what: 'found', n, off }); } });
 
   const nav = () => {
     if (cfg.shorts && top && location.pathname.startsWith('/shorts/')) { location.replace('/watch?v=' + videoId()); return; }
     if (top && loadedOff && !watching()) { go(false); return; }
     if (!loadedOff) skip.load();
   };
-  const tick = () => { if (!chrome.runtime?.id) { clearInterval(timer); skip.stop(); return; } if (!loadedOff) { if (cfg.skip) { skipAd(); wall(); } skip.tick(); } checkChannel(); };
+  const tick = () => { if (!chrome.runtime?.id) { clearInterval(timer); skip.stop(); extra?.stop(); return; } if (!loadedOff) { if (cfg.skip) { skipAd(); wall(); } skip.tick(); } extra?.tick(); checkChannel(); };
   addEventListener('yt-navigate-finish', nav, true); nav();
   // You change a setting while YouTube is open: it counts at once, without loading the page again.
   chrome.storage.onChanged.addListener(async (c, area) => {
-    if (area !== 'local' || !c.cfg) return; const x = await tell({ what: 'yt' }); if (!x) return; const { on, rules, ...rest } = x, had = cfg.sponsor, was = JSON.stringify([cfg.parts, cfg.length]); Object.assign(cfg, rest);
-    const css = look(); if (st.textContent !== css) { st.textContent = css; dispatchEvent(new Event('resize')); } pass(); checked = '';
+    if (area !== 'local' || !c.cfg) return; const x = await tell({ what: 'yt' }); if (!x) return; const { on, rules, ...rest } = x, had = cfg.sponsor, was = JSON.stringify([cfg.parts, cfg.length]), names = [cfg.voice, cfg.titles].join(); Object.assign(cfg, rest);
+    const css = look(); if (st.textContent !== css) { st.textContent = css; dispatchEvent(new Event('resize')); } pass(); checked = ''; extra?.again(names !== [cfg.voice, cfg.titles].join());
     if (!loadedOff && (had !== cfg.sponsor || was !== JSON.stringify([cfg.parts, cfg.length]))) skip.again(had);
   });
   const timer = setInterval(tick, 250);

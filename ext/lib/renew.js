@@ -10,11 +10,13 @@ async function load(url, tell) {
   try { for (;;) { const { done, value } = await from.read(); if (done) break; parts.push(value); n += value.length; if (n > MAX) fail('sign'); if (all) tell(Math.min(99, Math.floor(n / all * 100))); } } catch (e) { fail(e.message === 'sign' ? 'sign' : 'net'); }
   return new Uint8Array(await new Blob(parts).arrayBuffer());
 }
+/** Is this text signed by the maker? */
+export async function genuine(text, sig) {
+  try { return await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, await crypto.subtle.importKey('spki', raw(PUBLIC), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']), raw(sig), new TextEncoder().encode(text)); } catch { return false; }
+}
 export async function signed(zip, note, v) {
   try {
-    const x = JSON.parse(note); if (x.v !== v || x.sha256 !== hex(await crypto.subtle.digest('SHA-256', zip))) return false;
-    const key = await crypto.subtle.importKey('spki', raw(PUBLIC), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
-    return await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, raw(x.sig), new TextEncoder().encode(`umbra\n${x.v}\n${x.sha256}`));
+    const x = JSON.parse(note); return x.v === v && x.sha256 === hex(await crypto.subtle.digest('SHA-256', zip)) && await genuine(`umbra\n${x.v}\n${x.sha256}`, x.sig);
   } catch { return false; }
 }
 // Just enough zip for the zip that the build makes.

@@ -19,13 +19,15 @@ export function core(all, RULES, KEY, isolated) {
   for (const m of [st.mark, ...(text.match(/userAgent\*=\\+"\w+\\+"\]\+=\{\\+"params/g) ?? []).map(x => /"(\w+)/.exec(x)[1]).sort((a, b) => (b === 'eafg') - (a === 'eafg')), ...(/userAgent=\/([\w|]+)\//.exec(text)?.[1].split('|') ?? [])]) if (m && !marks.includes(m)) marks.push(m);
   const strip = new RegExp(`; (${[...marks, 'channel', 'oaeb', 'eafg', 'yaf4'].join('|')})(?=\\))`, 'g');
   const agent = mark => { const c = window.ytcfg?.data_?.INNERTUBE_CONTEXT?.client; if (!c?.userAgent) return false; c.userAgent = c.userAgent.replace(strip, ''); if (mark) c.userAgent = c.userAgent.replace(/(Mozilla\/5\.0 \([^)]+)/, '$1; ' + mark); return true; };
-  let cfg = null, id = '', since = 0, hung = 0, tries = 0, wait = 400, quality = '', told = '', mark = '', started = '', pressed = 0;
+  let cfg = null, id = '', since = 0, hung = 0, tries = 0, wait = 400, quality = '', told = '', mark = '', started = '', pressed = 0, heard = '', turns = 0, sure = 0;
   const say = o => { const d = JSON.stringify({ id, ...o }); if (d !== told) { told = d; document.dispatchEvent(new CustomEvent(KEY + 'p', { detail: d })); } };
-  document.addEventListener(KEY + 'c', e => { try { cfg = JSON.parse(e.detail); quality = ''; } catch { } });
+  document.addEventListener(KEY + 'c', e => { try { const was = cfg?.voice; cfg = JSON.parse(e.detail); quality = ''; if (cfg.voice !== was) { heard = ''; turns = 0; } } catch { } });
+  // Which track is the voice of the maker: that is written in the id of the track.
+  const real = t => { try { return /original/.test(atob(String(t?.id).split(';')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch { return false; } };
   const look = () => {
     if (location.pathname !== '/watch') return;
     const p = document.getElementById('movie_player'), now = new URLSearchParams(location.search).get('v'); if (!p?.getPlayerStateObject || !now) return;
-    if (now !== id) { id = now; since = 0; hung = 0; tries = 0; wait = 400; quality = ''; mark = ''; }
+    if (now !== id) { id = now; since = 0; hung = 0; tries = 0; wait = 400; quality = ''; mark = ''; heard = ''; turns = 0; }
     const s = p.getPlayerStateObject(), v = p.querySelector('video'), r = p.getPlayerResponse?.(), d = r?.videoDetails; if (!v || d?.videoId !== id) return;
     const ad = p.getAdState?.() === 1 || p.classList.contains('ad-showing') || p.classList.contains('ad-interrupting');
     const plays = !ad && v.readyState > 2 && v.currentTime > 0;
@@ -33,6 +35,13 @@ export function core(all, RULES, KEY, isolated) {
     if (cfg?.quality && plays) {
       const have = p.getAvailableQualityLevels?.().filter(q => q !== 'auto') ?? [], order = ['highres', 'hd2160', 'hd1440', 'hd1080', 'hd720', 'large', 'medium', 'small', 'tiny'], q = have.find(q => order.indexOf(q) >= order.indexOf(cfg.quality)) ?? have.at(-1);
       if (q && quality !== id + q) { quality = id + q; p.setPlaybackQualityRange?.(q, q); }
+    }
+    // YouTube puts a computer voice in your language over it. Back to the real one, once per video: after that the choice is yours.
+    if (cfg?.voice && !ad && heard !== id && r.playabilityStatus?.status === 'OK') {
+      const own = p.getAvailableAudioTracks?.().find(real), good = own && real(p.getAudioTrack?.());
+      // While it starts, YouTube can put the computer voice back. So it only counts when the video really plays, for a moment.
+      if (!good) { sure = 0; if (own && turns++ % 5 === 0) p.setAudioTrack?.(own); if (turns > 60 || !own && plays && v.currentTime > 6) heard = id; }
+      else if (plays) { sure ||= performance.now(); if (performance.now() - sure > 2000) heard = id; }
     }
     // The switch in the player itself, and the cancel button for when that one is gone.
     // YouTube remembers the switch, so put it back when the option is turned off again.

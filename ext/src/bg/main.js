@@ -1,3 +1,4 @@
+import { cleanChannels, honest, isChannel } from '../../lib/channels.js';
 import { CATS } from '../../lib/parts.js';
 import { api, cleanHost, hostOf, inList, isNl, isOn, noWww, withDefaults, PRIVATE } from '../../lib/shared.js';
 import { change, data, getCfg, onCfg } from './state.js';
@@ -8,6 +9,7 @@ import { count, flush, icons, tab, watch } from './tabs.js';
 import { openPopup, watchPopups } from './popups.js';
 import { answer, askPlace } from './where.js';
 import { consent, isConsent, refused } from './consent.js';
+import { checkTwitch, twFine, twState, twTrouble } from './twitch.js';
 import { checkYoutube, fine, trouble, ytState } from './youtube.js';
 import { cleanLink } from '../../lib/clean.js';
 import { fake } from '../../lib/fake.js';
@@ -30,6 +32,7 @@ async function timers() {
   if (!STORE && c.tellNew) { if (!(await api.alarms.get('version'))) await api.alarms.create('version', { delayInMinutes: 2, periodInMinutes: 1440 }); } else await api.alarms.clear('version');
   if (c.on && c.pauseUntil > Date.now()) await api.alarms.create('resume', { when: c.pauseUntil + 500 }); else await api.alarms.clear('resume');
   if (c.updates) { if (!(await api.alarms.get('yt'))) await api.alarms.create('yt', { delayInMinutes: 1, periodInMinutes: 180 }); if (!(await api.alarms.get('update'))) await api.alarms.create('update', { delayInMinutes: 3, periodInMinutes: 1440 }); } else { await api.alarms.clear('update'); await api.alarms.clear('yt'); }
+  if (!STORE && c.updates && c.twitch) { if (!(await api.alarms.get('tw'))) await api.alarms.create('tw', { delayInMinutes: 1, periodInMinutes: 180 }); } else await api.alarms.clear('tw');
 }
 async function menus() {
   await new Promise(r => api.contextMenus.removeAll(() => r()));
@@ -54,7 +57,7 @@ async function toggleSite(host, off) {
 watch(); watchPopups(); watchOnce(); watchFake(); if (!STORE) watchVersion();
 const afterIncognito = async filters => { if (filters !== null) await saveFilters(filters).catch(() => {}); await applyAll(); }; if (!STORE) watchIncognito(afterIncognito);
 api.webNavigation.onCommitted.addListener(runScripts);
-api.alarms.onAlarm.addListener(a => { if (PRIVATE) return; if (a.name === 'resume') applyAll(); if (a.name === 'update') update().catch(() => {}); if (a.name === 'yt') checkYoutube().catch(() => {}); if (!STORE && a.name === 'self') checkSelf(); if (!STORE && a.name === 'version') checkVersion().catch(() => {}); });
+api.alarms.onAlarm.addListener(a => { if (PRIVATE) return; if (a.name === 'resume') applyAll(); if (a.name === 'update') update().catch(() => {}); if (a.name === 'yt') checkYoutube().catch(() => {}); if (!STORE && a.name === 'tw') checkTwitch().catch(() => {}); if (!STORE && a.name === 'self') checkSelf(); if (!STORE && a.name === 'version') checkVersion().catch(() => {}); });
 api.contextMenus.onClicked.addListener((i, t) => { if (t && i.menuItemId === 'pick') pick(t.id); if (t && i.menuItemId === 'copy') copyLink(t.id, i.linkUrl ?? i.pageUrl ?? t.url); if (t && i.menuItemId === 'where' && i.linkUrl) whereTo(t, i.linkUrl).catch(() => {}); });
 api.commands.onCommand.addListener(async (cmd, t) => { t ??= (await api.tabs.query({ active: true, lastFocusedWindow: true }))[0]; if (!t) return; if (cmd === 'pick') pick(t.id); else { await toggleSite(hostOf(t.url)); api.tabs.reload(t.id); } });
 
@@ -76,16 +79,17 @@ backIn().catch(() => {});
 let soon; onCfg(() => { forgetHide(); clearTimeout(soon); soon = setTimeout(() => { icons(); applyPrivacy(); timers(); }, 200); });
 
 const page = {
-  async get(m) { return { cfg: await getCfg(), info: await data('data/groups.json'), dyn: await (async () => { const dyn = await saved('dyn'); return dyn && { time: dyn.time, lines: dyn.lines }; })(), version: chrome.runtime.getManifest().version, news: STORE ? '' : await news(), full: m.full ? await noRoom() : [], inc: STORE ? null : await incognito(), yt: await (async () => { const { r, ...s } = await ytState(); return s; })() }; },
+  async get(m) { return { cfg: await getCfg(), info: await data('data/groups.json'), dyn: await (async () => { const dyn = await saved('dyn'); return dyn && { time: dyn.time, lines: dyn.lines }; })(), version: chrome.runtime.getManifest().version, news: STORE ? '' : await news(), full: m.full ? await noRoom() : [], inc: STORE ? null : await incognito(), yt: await (async () => { const { r, ...s } = await ytState(); return s; })(), tw: STORE ? null : await (async () => { const { r, ...s } = await twState(); return { ...s, off: r?.off === true }; })() }; },
   async set(m) {
     // No longer allowed: then what that site left behind goes too.
     if (Array.isArray(m.cfg.grabOk) && !PRIVATE) { const gone = (await getCfg()).grabOk.filter(x => !m.cfg.grabOk.includes(x)).map(x => x.split('/')[0]); if (gone.length) await forget(gone.flatMap(x => ['http://' + x, 'https://' + x])); }
     await change(c => { for (const [k, v] of Object.entries(m.cfg)) c[k] = k === 'yt' || k === 'groups' ? { ...c[k], ...v } : v; });
     const k = Object.keys(m.cfg);
-    if (k.some(x => !['theme', 'accent', 'badge', 'lang', 'welcomed', 'noHits'].includes(x))) await applyAll(); else { if (k.includes('badge')) await icons(); if (k.includes('lang')) await menus(); }
+    if (k.some(x => !['theme', 'accent', 'badge', 'lang', 'welcomed', 'noHits', 'noChannels'].includes(x))) await applyAll(); else { if (k.includes('badge')) await icons(); if (k.includes('lang')) await menus(); }
     return getCfg();
   },
   ytNow: () => checkYoutube(),
+  twNow: STORE ? null : () => checkTwitch(),
   newest: () => STORE ? null : checkVersion(false),
   async incognito(m) { if (STORE) return { inc: null }; if (m.on) { await startIncognito(); await applyAll(); } else await stopIncognito(afterIncognito); return { inc: await incognito() }; },
   async site(m) { await toggleSite(m.host, m.off); return getCfg(); },
@@ -116,7 +120,7 @@ const page = {
   async anyway(m, s) { await allowOnce(m.host, s.tab.id, m.keep ? '' : m.origin, m.ad); if (m.keep && m.fake) await change(c => { if (!c.fakeOk.includes(m.keep)) c.fakeOk.push(m.keep); }); else if (m.keep) remember(m.keep, true).catch(() => {}); },
   async refuse(m) { await remember(m.keep, false); },
 };
-const noHitsHere = async () => (await api.storage.session.get('noHits')).noHits ?? [];
+const noHitsHere = async () => (await api.storage.session.get('noHits')).noHits ?? [], noChannelsHere = async () => (await api.storage.session.get('noChannels')).noChannels ?? [], YT = /(^|\.)youtube\.com$/;
 // Messages from a web page's scripts: only these, and only about the page itself.
 const content = {
   generic, procedural: (m, s) => procedural(s),
@@ -128,6 +132,22 @@ const content = {
     if (s.tab.incognito) await api.storage.session.set({ noHits: put(await noHitsHere()) }); else await change(c => { c.noHits = put(c.noHits); }); return { ok: true };
   },
   noHits: async (m, s) => s.tab.incognito ? await noHitsHere() : [],
+  // The same for a channel on YouTube.
+  async noChannel(m, s) {
+    const [x] = cleanChannels([{ id: m.id, name: m.name }]); if (!x || !YT.test(hostOf(s.url ?? ''))) return { ok: false }; const put = l => [...l.filter(y => !isChannel(y, x)), ...(m.on ? [x] : [])];
+    if (s.tab.incognito) await api.storage.session.set({ noChannels: put(await noChannelsHere()) }); else await change(c => { c.noChannels = put(c.noChannels); }); return { ok: true };
+  },
+  // An estimate of the dislikes. This service gets to see which video it is, so only when you turned it on.
+  votes: STORE ? null : async m => {
+    const c = await getCfg(); if (!isOn(c) || !c.yt.votes || !/^[\w-]{11}$/.test(m.id)) return null;
+    const r = await fetch('https://returnyoutubedislikeapi.com/votes?videoId=' + m.id, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(8000) }).catch(() => null), x = r?.ok ? await r.json().catch(() => null) : null;
+    return r?.status === 404 ? { no: null } : Number.isFinite(x?.dislikes) && x.dislikes >= 0 ? { no: x.dislikes } : null;
+  },
+  async titles(m) {
+    const c = await getCfg(); if (!isOn(c) || !c.yt.titles || !/^[0-9a-f]{4}$/.test(m.prefix)) return null;
+    const r = await fetch('https://sponsor.ajay.app/api/branding/' + m.prefix, { credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(8000) }).catch(() => null), x = r?.ok ? await r.json().catch(() => null) : null;
+    return x ? Object.fromEntries(Object.entries(x).map(([id, v]) => [id, honest(v)]).filter(y => y[1])) : r?.status === 404 ? {} : null;
+  },
   async sponsor(m, s) { const n = Math.min(3600, Math.max(0, Math.round(+m.sec || 0))); count('s', n); const t = await tab(s.tab.id); if (t) t.skipped += n; },
   async consentOn(m, x) { const c = await getCfg(); return { on: isOn(c) && c.cookies && !inList(hostOf(x.tab.url ?? ''), [...c.off, ...c.soft]) }; },
   async refused(m, x) { refused(x); },
@@ -143,7 +163,8 @@ const content = {
     // Nothing known is an answer (404), no answer is not: then the page asks again.
     return r?.ok ? r.json().catch(() => null) : r?.status === 404 ? [] : null;
   },
-  async yt() { const c = await getCfg(), { r, t, calm } = await ytState(); return { on: isOn(c) && c.yt.on, nl: isNl(c), ...c.yt, channels: c.channels, rules: { r, t, calm } }; },
+  async yt(m, s) { const c = await getCfg(), { r, t, calm } = await ytState(); return { on: isOn(c) && c.yt.on, nl: isNl(c), ...c.yt, channels: c.channels, noChannels: [...c.noChannels, ...(s.tab.incognito ? await noChannelsHere() : [])], rules: { r, t, calm } }; },
+  twitch: STORE ? null : async m => m.why === 'ok' ? twFine() : m.why === 'ad' || m.why === 'stuck' ? twTrouble(m.why) : {},
   async trouble(m) { return m.why === 'ad' || m.why === 'stuck' ? trouble(m.why) : {}; },
   async fine() { await fine(); },
 };

@@ -8,6 +8,7 @@ const FIT = {
   incognito: v => obj(v) && num(v.since) && num(v.salt) && text(v.filters) && arr(v.firm) && [v.cookies, v.lists, v.was, v.open, v.sites].every(obj) && Object.values(v.lists).every(arr) && v,
   stats: v => obj(v) && [v.total, v.days, v.who].every(obj) && { ...v, total: numbers(v.total), who: numbers(v.who), days: Object.fromEntries(Object.entries(v.days).filter(x => /^\d{4}-\d\d-\d\d$/.test(x[0]) && obj(x[1])).map(([k, d]) => [k, numbers(d)])) },
   yt: v => obj(v) && { ...v, r: arr(v.r) ? v.r : undefined, t: num(v.t) ? v.t : undefined },
+  tw: v => obj(v) && { ...numbers(v), r: obj(v.r) ? v.r : undefined },
   news: v => obj(v) && text(v.v) && v, once: v => texts(v),
 };
 export const saved = async key => FIT[key]((await api.storage.local.get(key))[key]) || undefined;

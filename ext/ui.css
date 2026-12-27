@@ -103,3 +103,4 @@ i.new{width:9px;height:9px;border-radius:50%;background:var(--ac);flex:none}.car
 [data-msg=rn]:empty{display:none}
 
 .dot{flex:none;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px color-mix(in srgb,var(--tx) 22%,transparent)}.opt>select{flex:none;min-width:190px}
+.beta{display:inline-block;margin-left:9px;padding:3px 8px;border-radius:99px;background:linear-gradient(135deg,#7c3aed,#6d3bff);color:#fff;font-size:10.5px;line-height:1.2;font-weight:700;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 55%,transparent),0 0 12px color-mix(in srgb,var(--ac) 40%,transparent)}

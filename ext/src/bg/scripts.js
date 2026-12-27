@@ -2,6 +2,7 @@
 import { api, isOn, patternsFor, PRIVATE } from '../../lib/shared.js';
 import { TRUST } from '../../lib/paste.js';
 import { MAPS, PLACES } from '../../lib/where.js';
+import { LOGINS } from '../../lib/logins.js';
 import { SEARCH } from '../../lib/search.js';
 import { incognitoOn } from './incognito.js';
 import { data, getCfg, groupOn, serial } from './state.js';
@@ -36,6 +37,9 @@ export const applyScripts = serial(async () => {
     if (c.paste) for (const [id, world] of [['paste', 'MAIN'], ['pasteask', 'ISOLATED']]) add(id, [`content/${id}.js`], { world, matchOriginAsFallback: true, excludeMatches: [...new Set([...not, ...YT, ...patternsFor([...TRUST, 'localhost', '127.0.0.1', ...c.pasteOk])])] });
     if (c.notify) add('notify', ['content/notify.js'], { world: 'MAIN' });
     if (c.hits) add('results', ['content/results.js'], { matches: SEARCH, allFrames: false });
+    if (!STORE && c.picture) add('picture', ['content/picture.js'], { matches: SEARCH.filter(x => x.includes('google')), allFrames: false });
+    if (!STORE && c.twitch) for (const [id, world] of [['twitch', 'MAIN'], ['twitchsay', 'ISOLATED']]) add(id, [`content/${id}.js`], { world, matches: ['*://*.twitch.tv/*'] });
+    if (c.logins) add('logins', ['content/logins.js'], { matches: LOGINS, allFrames: false });
     if (c.links) add('links', ['content/links.js'], { matches: ['*://*.facebook.com/*', '*://*.instagram.com/*', '*://*.youtube.com/*', '*://*.bing.com/*', '*://*.reddit.com/*', '*://*.linkedin.com/*', '*://duckduckgo.com/*', '*://*.google.com/*', '*://*.google.nl/*', '*://*.google.be/*', '*://*.google.de/*', '*://*.google.co.uk/*', '*://*.google.fr/*', '*://*.google.es/*', '*://*.google.it/*'], allFrames: false });
     if (c.yt.on) for (const world of ['MAIN', 'ISOLATED']) add('yt-' + world.toLowerCase(), [`scriptlets/yt-${world.toLowerCase()}.js`], { matches: [...YT, '*://*.youtubekids.com/*'], world });
     // Also on pages with an allowed channel: this script brings you back when you open another video.

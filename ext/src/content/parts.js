@@ -13,8 +13,8 @@ export const css = `.umbra-bar{position:absolute;inset:0;pointer-events:none;z-i
 .umbra-small .umbra-skip{height:32px;font-size:12px;gap:8px;padding:0 10px 0 12px;bottom:56px}.umbra-small .umbra-toast{font-size:12px;padding:8px 14px;gap:10px;bottom:52px}.umbra-time{opacity:.75;margin-left:4px}`;
 const OURS = '.umbra-bar,.umbra-seg,.umbra-skip,.umbra-toast,.umbra-time';
 
-/** cfg: the YouTube settings, player: the player on screen, videoId: the video in the address, busy: an ad is playing, found: tells the menu what is known. */
-export function parts({ cfg, player, videoId, busy, found }) {
+/** cfg: the YouTube settings, player: the player on screen, videoId: the video in the address, busy: an ad is playing, still: a part is being repeated, then nothing is skipped, found: tells the menu what is known. */
+export function parts({ cfg, player, videoId, busy, found, still = () => false }) {
   const $ = (s, r = document) => r.querySelector(s), names = NAMES[cfg.nl ? 'nl' : 'en'], mode = s => cfg.parts[s.c], clean = (what = OURS) => { for (const x of document.querySelectorAll(what)) x.remove(); };
   let known = [], segs = [], many = 0, dead = false, id = '?', last = '', tries = 0, tried = '', bar = null, drawn = '', button = null, on = null, since = 0, soon = 0, toastT = 0;
   clean();
@@ -76,7 +76,7 @@ export function parts({ cfg, player, videoId, busy, found }) {
   };
   const jump = (list, v) => { const from = v.currentTime, to = Math.min(Math.max(...list.map(s => s.b)), v.duration); for (const s of list) { s.done = true; s.last = Date.now(); } hide(); v.currentTime = to; if (to > from) tell({ what: 'sponsor', sec: to - from }); };
   // By itself: always, or only the first time. Who goes back wants to see it.
-  const auto = s => !s.poi && !s.free && Date.now() - s.last > 1000 && (mode(s) === 'always' || mode(s) === 'once' && !s.done);
+  const auto = s => !still() && !s.poi && !s.free && Date.now() - s.last > 1000 && (mode(s) === 'always' || mode(s) === 'once' && !s.done);
 
   const tick = () => {
     if (dead) return;
