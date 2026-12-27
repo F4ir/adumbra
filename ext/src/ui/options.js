@@ -1,4 +1,5 @@
-import { CATS, cleanHost, day, isOn } from '../../lib/shared.js';
+import { cleanHost, day, isOn } from '../../lib/shared.js';
+import { CATS, modesOf, PARTS } from '../../lib/parts.js';
 import { locale, num, t, time } from '../../lib/i18n.js';
 import { DONATE, DOWNLOAD } from '../../lib/links.js';
 import { inside, keep, kept, may, own, replace } from '../../lib/folder.js';
@@ -81,8 +82,8 @@ function pageYt() {
   const yt = (k, title, hint) => opt(title, hint, toggle(cfg.yt[k], title, async v => { await set({ yt: { [k]: v } }); draw(); }));
   return [
     h('h1', t.nav_yt),
-    opts(t.c_yt, '', yt('on', t.ytOn, t.ytOnH), cfg.yt.on ? [yt('skip', t.ytSkip, t.ytSkipH), yt('sponsor', t.sponsor, t.sponsorH),
-      cfg.yt.sponsor ? h('.opt', h('div', h('b', { style: 'margin-bottom:8px' }, t.cats), h('.chips', CATS.slice(1).map(c => h('button.chip', { type: 'button', 'aria-pressed': String(cfg.yt.cats.includes(c)), onclick: async () => { await set({ yt: { cats: cfg.yt.cats.includes(c) ? cfg.yt.cats.filter(x => x !== c) : [...cfg.yt.cats, c] } }); draw(); } }, t['cat_' + c]))))) : null] : null),
+    opts(t.c_yt, '', yt('on', t.ytOn, t.ytOnH), cfg.yt.on ? [yt('skip', t.ytSkip, t.ytSkipH), yt('sponsor', t.sponsor, t.sponsorH)] : null),
+    cfg.yt.on && cfg.yt.sponsor ? opts(t.cats, t.catsH, CATS.map(c => h('.opt', h('i.dot', { style: 'background:' + PARTS[c][0] }), h('div', h('b', t['cat_' + c])), h('select', { 'aria-label': t['cat_' + c], onchange: e => set({ yt: { parts: { ...cfg.yt.parts, [c]: e.target.value } } }) }, modesOf(c).map(m => h('option', { value: m, selected: cfg.yt.parts[c] === m }, t['md_' + m]))))), yt('length', t.length, t.lengthH)) : null,
     cfg.yt.on ? [ytStatus(), STORE ? null : opts(t.watch, '', opt(t.quality, t.qualityH, seg([['', t.qAuto], ['hd720', '720p'], ['hd1080', '1080p'], ['hd1440', '1440p'], ['hd2160', '4K']], cfg.yt.quality, async v => { await set({ yt: { quality: v } }); draw(); })), yt('noNext', t.noNext, t.noNextH), yt('awake', t.awake, t.awakeH)),
       opts(t.c_hide, '', yt('shorts', t.shorts, t.shortsH), yt('comments', t.comments, t.commentsH), yt('focus', t.focus, t.focusH))] : null,
     h('.card', h('h2', t.channels), h('p', t.channelsH), cfg.channels.length ? h('.items', cfg.channels.map(c => h('.item', h('span', c.name), h('button.btn.bare', { type: 'button', onclick: async () => { await set({ channels: cfg.channels.filter(x => x.id !== c.id) }); draw(); } }, t.remove)))) : h('p.empty', t.channelsNone)),

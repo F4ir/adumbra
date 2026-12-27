@@ -64,7 +64,8 @@ Most ad blockers keep their best parts for a paid version, or let some ads throu
 
 **YouTube**
 - No ads before, during or next to videos.
-- Skips sponsor segments, using [SponsorBlock](https://sponsor.ajay.app). You can also switch on intros, credits, recaps, "do not forget to subscribe" and more. The menu shows if viewers marked anything in the video you are watching.
+- Skips sponsor segments right when they start, using [SponsorBlock](https://sponsor.ajay.app). You see them in colour on the bar of the video. Go back into one and you get a button instead.
+- Intros, credits, self promotion, "do not forget to subscribe" and the best moment of the video get a button too. For every kind you choose: skip it, show a button, only the colour, or nothing. The menu shows if viewers marked anything in the video you are watching.
 - Hide Shorts, comments or suggestions, pick a fixed video quality, and allow ads for creators you like.
 
 **Tools for every site**

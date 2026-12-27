@@ -1,4 +1,5 @@
-import { CATS, api, cleanHost, hostOf, inList, isNl, isOn, noWww, withDefaults, PRIVATE } from '../../lib/shared.js';
+import { CATS } from '../../lib/parts.js';
+import { api, cleanHost, hostOf, inList, isNl, isOn, noWww, withDefaults, PRIVATE } from '../../lib/shared.js';
 import { change, data, getCfg, onCfg } from './state.js';
 import { allowOnce, applyRules, chosen, forget, noRoom, tidy, watchOnce } from './rules.js';
 import { applyPrivacy, applyScripts } from './scripts.js';
@@ -64,6 +65,13 @@ api.runtime.onInstalled.addListener(async d => { if (PRIVATE) return; loosen().c
   if (d.reason === 'install') api.tabs.create({ url: chrome.runtime.getURL('options.html#welkom') }); });
 api.runtime.onStartup.addListener(() => { if (!PRIVATE) { tidy(); setup(); if (!STORE) stopIncognito(afterIncognito, true); } });
 if (PRIVATE) { icons(); menus(); } else if (!STORE) { checkSelf(); renewed().catch(() => {}); }
+// Pages that were open while Umbra renewed itself keep dead scripts. YouTube often stays open all day, so there it goes back in at once.
+const backIn = async () => {
+  const key = PRIVATE ? 'backInPrivate' : 'backIn'; if ((await api.storage.session.get(key))[key]) return; await api.storage.session.set({ [key]: true });
+  const c = await getCfg(); if (!isOn(c) || !c.yt.on) return;
+  for (const x of await api.tabs.query({ url: ['*://*.youtube.com/*', '*://*.youtube-nocookie.com/*'] })) if (!x.discarded && !inList(hostOf(x.url ?? ''), c.off)) api.scripting.executeScript({ target: { tabId: x.id }, files: ['content/youtube.js'] }).catch(() => {});
+};
+backIn().catch(() => {});
 // A setting changed in a private window also counts here, and the other way round. Rules and page scripts are shared already.
 let soon; onCfg(() => { forgetHide(); clearTimeout(soon); soon = setTimeout(() => { icons(); applyPrivacy(); timers(); }, 200); });
 
@@ -131,7 +139,7 @@ const content = {
   async found(m, s) { const t = await tab(s.tab.id); if (t && !s.frameId) t.found = m.n === null ? undefined : { n: +m.n || 0, off: CATS.filter(c => m.off?.includes?.(c)) }; },
   async segments(m) {
     const c = await getCfg(); if (!isOn(c) || !c.yt.sponsor || !/^[0-9a-f]{4}$/.test(m.prefix)) return [];
-    const r = await fetch(`https://sponsor.ajay.app/api/skipSegments/${m.prefix}?categories=${encodeURIComponent(JSON.stringify(CATS))}&actionTypes=${encodeURIComponent('["skip"]')}`, { credentials: 'omit' }).catch(() => null);
+    const r = await fetch(`https://sponsor.ajay.app/api/skipSegments/${m.prefix}?categories=${encodeURIComponent(JSON.stringify(CATS))}&actionTypes=${encodeURIComponent('["skip","poi"]')}`, { credentials: 'omit', signal: AbortSignal.timeout(8000) }).catch(() => null);
     // Nothing known is an answer (404), no answer is not: then the page asks again.
     return r?.ok ? r.json().catch(() => null) : r?.status === 404 ? [] : null;
   },
