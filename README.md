@@ -270,7 +270,3 @@ Try gentle mode for that site first. Still broken, or do you know an IP grabber 
 ## License
 
 [GPL 3.0](LICENSE)
-
----
-
-<p align="center">Made by <a href="https://github.com/F4ir">F4ir</a></p>
