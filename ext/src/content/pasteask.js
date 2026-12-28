@@ -1,4 +1,4 @@
-// Sees what a page lets you copy from a (hidden) text box, and tells Umbra when a command was stopped.
+// Sees what a page lets you copy from a (hidden) text box, and tells Adumbra when a command was stopped.
 import { danger, TRAP } from '../../lib/paste.js';
 import { tell } from './tell.js';
 (() => {

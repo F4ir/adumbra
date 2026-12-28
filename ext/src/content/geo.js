@@ -1,10 +1,10 @@
-// Runs in the page: a question for your location first goes to Umbra. The page itself notices nothing of that.
+// Runs in the page: a question for your location first goes to Adumbra. The page itself notices nothing of that.
 // The page can replace everything the browser offers, such as String or Map. So what is needed later is put aside now, before the page starts.
 (() => {
   const G = self.Geolocation?.prototype; if (!G) return;
   const { apply } = Reflect, make = Object.create, E = self.CustomEvent, detail = Object.getOwnPropertyDescriptor(E.prototype, 'detail').get, Err = self.GeolocationPositionError?.prototype ?? null;
   const send = self.dispatchEvent.bind(self), on = self.addEventListener.bind(self), off = self.removeEventListener.bind(self);
-  // Both halves of Umbra agree on a secret name.
+  // Both halves of Adumbra agree on a secret name.
   const name = 'u' + crypto.getRandomValues(new Uint32Array(4)).join(''), wait = make(null), ids = make(null); let ready = false, n = 0, fake = 1e6;
   const hi = () => send(new E('umbra:hi', { detail: name }));
   on('umbra:here', hi); on(name + 'ok', () => { ready = true; off('umbra:here', hi); }, { once: true });

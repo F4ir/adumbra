@@ -1,4 +1,4 @@
-// Makes live/twitch.json: the newest rules for Twitch, for every Umbra that is out there. Change RULES in ext/lib/twitch.js, make MADE one higher, run this, and push. Needs the key of the maker.
+// Makes live/twitch.json: the newest rules for Twitch, for every Adumbra that is out there. Change RULES in ext/lib/twitch.js, make MADE one higher, run this, and push. Needs the key of the maker.
 import crypto from 'node:crypto'; import fs from 'node:fs'; import path from 'node:path'; import { KEYFILE } from './sign.mjs'; import { cleanRules, MADE, RULES } from '../ext/lib/twitch.js'; import { genuine } from '../ext/lib/renew.js';
 const to = path.join(import.meta.dirname, '../live/twitch.json'), old = fs.existsSync(to) ? JSON.parse(fs.readFileSync(to, 'utf8')) : null, rules = cleanRules(RULES); if (!rules) throw new Error('these rules are not right');
 if (old && (MADE < old.n || (MADE === old.n && JSON.stringify(old.rules) !== JSON.stringify(rules)))) throw new Error('make MADE higher than ' + old.n);

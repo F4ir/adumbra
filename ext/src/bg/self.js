@@ -1,4 +1,4 @@
-// Newer files in the folder Umbra runs from? Then restart, so everything belongs together again.
+// Newer files in the folder Adumbra runs from? Then restart, so everything belongs together again.
 import { api } from '../../lib/shared.js';
 const stamp = async () => { try { return (await (await fetch(chrome.runtime.getURL('data/groups.json'), { cache: 'no-store' })).json()).stamp; } catch { return ''; } };
 let busy = false;

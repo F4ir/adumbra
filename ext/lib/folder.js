@@ -1,4 +1,4 @@
-// The folder Umbra runs from. You point at it once and the browser asks if Umbra may save there. After that an update takes one click.
+// The folder Adumbra runs from. You point at it once and the browser asks if Adumbra may save there. After that an update takes one click.
 const CHECK = 'umbra-check.txt', STAMP = 'data/groups.json', LIST = 'data/files.json';
 // The browser can keep a folder in its own database, and nowhere else.
 const store = (mode, fn) => new Promise((ok, no) => {
@@ -16,7 +16,7 @@ const json = async (dir, file) => { try { return JSON.parse(new TextDecoder().de
 const drop = async (dir, file) => { const [d, n] = await at(dir, file); await d.removeEntry(n); };
 const same = (a, b) => !!a && a.length === b.length && a.every((x, i) => x === b[i]);
 
-// Is this really the folder this Umbra runs from, and not a copy? Then a file put in it can be read back from the inside.
+// Is this really the folder this Adumbra runs from, and not a copy? Then a file put in it can be read back from the inside.
 export async function own(dir) {
   const m = await json(dir, 'manifest.json'); if (m?.action?.default_popup !== 'popup.html' || !m.commands?.['toggle-site']) return false;
   const text = crypto.randomUUID(), f = await dir.getFileHandle(CHECK, { create: true });
@@ -29,7 +29,7 @@ export async function inside(dir) {
   return null;
 }
 
-// All or nothing. First every new file is written next to the old one, and only when all of them are there they change places. The stamp goes last: Umbra restarts when that one changes.
+// All or nothing. First every new file is written next to the old one, and only when all of them are there they change places. The stamp goes last: Adumbra restarts when that one changes.
 // The list of files also waits until the end: after an update that broke off halfway it still names the old files, so the next one can clean them up.
 export async function replace(dir, files) {
   const old = await json(dir, LIST), last = ['manifest.json', LIST, STAMP], todo = [];

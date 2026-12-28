@@ -39,7 +39,7 @@ async function menus() {
   await new Promise(r => api.contextMenus.removeAll(() => r()));
   const m = (id, title, o = {}) => api.contextMenus.create({ id, title, documentUrlPatterns: ['http://*/*', 'https://*/*'], ...o }, () => void chrome.runtime.lastError);
   const c = await getCfg(), nl = isNl(c);
-  m('pick', nl ? 'Verberg dit met Umbra' : 'Hide this with Umbra', { contexts: ['all'] });
+  m('pick', nl ? 'Verberg dit met Adumbra' : 'Hide this with Adumbra', { contexts: ['all'] });
   m('where', nl ? 'Waar gaat deze link heen?' : 'Where does this link go?', { contexts: ['link'], targetUrlPatterns: ['http://*/*', 'https://*/*'] });
   m('copy', nl ? 'Kopieer schone link' : 'Copy clean link', { contexts: ['page', 'link', 'image', 'video'] });
 }
@@ -64,12 +64,12 @@ api.commands.onCommand.addListener(async (cmd, t) => { t ??= (await api.tabs.que
 
 const setup = async () => { await afterInstall(); await loadCosmetic(); await applyAll(); await menus(); };
 api.runtime.onInstalled.addListener(async d => { if (PRIVATE) return; loosen().catch(() => {}); await setup();
-  // From before Umbra: what IP grabbers may have left in this browser.
+  // From before Adumbra: what IP grabbers may have left in this browser.
   forget((await data('data/grab.txt')).split('\n').flatMap(x => ['http://' + x, 'https://' + x]));
   if (d.reason === 'install') api.tabs.create({ url: chrome.runtime.getURL('options.html#welkom') }); });
 api.runtime.onStartup.addListener(() => { if (!PRIVATE) { tidy(); setup(); if (!STORE) stopIncognito(afterIncognito, true); } });
 if (PRIVATE) { icons(); menus(); } else if (!STORE) { checkSelf(); renewed().catch(() => {}); }
-// Pages that were open while Umbra renewed itself keep dead scripts. YouTube often stays open all day, so there it goes back in at once.
+// Pages that were open while Adumbra renewed itself keep dead scripts. YouTube often stays open all day, so there it goes back in at once.
 const backIn = async () => {
   const key = PRIVATE ? 'backInPrivate' : 'backIn'; if ((await api.storage.session.get(key))[key]) return; await api.storage.session.set({ [key]: true });
   const c = await getCfg(); if (!isOn(c) || !c.yt.on) return;

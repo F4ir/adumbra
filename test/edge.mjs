@@ -1,4 +1,4 @@
-// Small helper: the Edge on this computer without a window, with or without Umbra, in an empty profile.
+// Small helper: the Edge on this computer without a window, with or without Adumbra, in an empty profile.
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 export const sleep = ms => new Promise(r => setTimeout(r, ms)), root = path.resolve(import.meta.dirname, '..');
 export async function edge(ext, args = []) {
@@ -8,7 +8,7 @@ export async function edge(ext, args = []) {
   let id; if (ext) { id = (await cmd('Extensions.loadUnpacked', { path: path.resolve(ext) })).id; await sleep(5000); }
   const tab = async () => { const { targetId } = await cmd('Target.createTarget', { url: 'about:blank' }), { sessionId: s } = await cmd('Target.attachToTarget', { targetId, flatten: true }); await cmd('Page.enable', {}, s); return { targetId, s, click: async (x, y) => { for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await cmd('Input.dispatchMouseEvent', { type, x, y, button: type === 'mouseMoved' ? 'none' : 'left', clickCount: 1 }, s); }, go: url => cmd('Page.navigate', { url }, s), js: async x => { const r = await cmd('Runtime.evaluate', { expression: `(async()=>(${x}))()`, awaitPromise: true, returnByValue: true, userGesture: true }, s); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? 'js'); return r.result.value; }, shot: async f => fs.writeFileSync(f, Buffer.from((await cmd('Page.captureScreenshot', { captureBeyondViewport: true }, s)).data, 'base64')) }; };
   const worker = async () => { const { targetId } = (await cmd('Target.getTargets')).targetInfos.find(x => x.type === 'service_worker' && x.url.includes(id)) ?? {}; if (!targetId) return null; const { sessionId: s } = await cmd('Target.attachToTarget', { targetId, flatten: true }); await cmd('Runtime.enable', {}, s); return { s, targetId }; };
-  // On a busy computer Umbra needs a moment to set itself up. Without this a test measures that, and not what it should.
+  // On a busy computer Adumbra needs a moment to set itself up. Without this a test measures that, and not what it should.
   for (let i = 0; id && i < 100 && !(await cmd('Target.getTargets')).targetInfos.some(t => t.url.includes(id + '/options')); i++) await sleep(100);
   return { id, on, tab, cmd, seen, worker, tabs: async () => (await cmd('Target.getTargets')).targetInfos.filter(t => t.type === 'page').map(t => t.url), stop: async () => { await cmd('Browser.close').catch(() => {}); await Promise.race([gone, sleep(6000)]); try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 8, retryDelay: 400 }); } catch { console.log("left behind:", dir); } } };
 }

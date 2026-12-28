@@ -1,4 +1,4 @@
-// A video by two makers together has no link to a channel on the page. Does Umbra still know who posted it? Uses the real YouTube. node test/makers.mjs [ext]
+// A video by two makers together has no link to a channel on the page. Does Adumbra still know who posted it? Uses the real YouTube. node test/makers.mjs [ext]
 import { edge, sleep } from './edge.mjs'; setTimeout(() => { console.log('STOP'); process.exit(1); }, 110000).unref();
 let ok = 0, bad = 0; const t = (n, v, x = '') => { v ? ok++ : bad++; console.log((v ? 'ok   ' : 'FAIL ') + n + (v ? '' : '  ' + JSON.stringify(x))); };
 const TWO = 'bJXRFl1cRu0', ONE = 'Y9JZ3DA3IIM', b = await edge(process.argv[2] ?? 'out/umbra', ['--lang=nl']), o = await b.tab(), p = await b.tab(); await o.go('chrome-extension://' + b.id + '/options.html'); await sleep(600);

@@ -1,4 +1,4 @@
-// Puts a finished build in the folder the browser uses. The stamp goes last: Umbra restarts itself when that one changes.
+// Puts a finished build in the folder the browser uses. The stamp goes last: Adumbra restarts itself when that one changes.
 import fs from 'node:fs'; import path from 'node:path';
 const STAMP = path.join('data', 'groups.json');
 const files = (d, r = '') => fs.readdirSync(path.join(d, r), { withFileTypes: true }).flatMap(e => e.isDirectory() ? files(d, path.join(r, e.name)) : [path.join(r, e.name)]);

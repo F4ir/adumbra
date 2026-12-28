@@ -3,7 +3,7 @@ import { css as moreCss, more } from './more.js';
 import { css as partsCss, parts } from './parts.js';
 import { tell } from './tell.js';
 (async () => {
-  // Umbra puts itself back in pages that were open while it renewed itself. Never twice.
+  // Adumbra puts itself back in pages that were open while it renewed itself. Never twice.
   if (self.umbraYt?.()) return; self.umbraYt = () => { try { return !!chrome.runtime?.id; } catch { return false; } };
   const cfg = await tell({ what: 'yt' });
   if (!cfg?.on) return;

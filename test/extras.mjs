@@ -19,7 +19,7 @@ if (part === 'a') {
   // Another video without loading the page again.
   const other = await p.js("(()=>{const a=[...document.querySelectorAll('#related yt-lockup-view-model a[href^=\"/watch?v=\"]')].find(a=>!a.href.includes('list='));const v=new URL(a.href).searchParams.get('v');a.click();return v})()"); await till(`location.search.includes('${other}')`); await sleep(6000);
   const want = await p.js(`fetch('/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v=${other}')).then(r=>r.json()).then(r=>r.title)`); t('next video: its own real title', await till(`${H1}===${JSON.stringify(want)}`, 8000), [want, await p.js(H1)]); t('one number, of that video', await p.js("[...document.querySelectorAll('ytd-watch-metadata .umbra-no')].filter(e=>e.offsetWidth).length") <= 1);
-  await set({ yt: { voice: false, votes: false } }); await sleep(1500); t('off again: nothing of Umbra left', !await p.js("document.querySelectorAll('.umbra-no,.umbra-title,[data-umbra-was]').length"));
+  await set({ yt: { voice: false, votes: false } }); await sleep(1500); t('off again: nothing of Adumbra left', !await p.js("document.querySelectorAll('.umbra-no,.umbra-title,[data-umbra-was]').length"));
 }
 if (part === 'b') {
   await set({ yt: { loop: true, sponsor: true } }); await p.go('https://www.youtube.com/watch?v=Y9JZ3DA3IIM'); await front(); t('a button in the player', await till("document.querySelector('.umbra-loop')")); await sleep(6000); await till(`${V}.currentTime>1&&document.querySelector('.umbra-loop')`); t('it stands left of the wheel', await p.js("document.querySelector('.umbra-loop').nextElementSibling.classList.contains('ytp-settings-button')"));

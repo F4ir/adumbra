@@ -9,7 +9,7 @@ export const GRAB_NAME = '^https?://([^/?#]*[.@-])?(grabify|ip-?(logger|grabber|
 
 // A link can have a name in front: http://nice-site.nl@address/. The browser goes to the address behind the @.
 const AS = '^https?://([^/?#@]*@)?';
-// Not certain, but suspicious. Umbra stops these too and says that it is not sure.
+// Not certain, but suspicious. Adumbra stops these too and says that it is not sure.
 // Services that show who opened a link. Also stopped as a hidden picture on another site.
 export const SPY = 'webhook.site webhook.cool webhook-test.com postb.in rbaskets.in requestcatcher.com requestbin.com requestbin.net pipedream.net beeceptor.com hookb.in canarytokens.com canarytokens.org canarytokens.net interact.sh oast.pro oast.live oast.site oast.online oast.fun oast.me burpcollaborator.net oastify.com'.split(' ');
 // A site that runs on somebody's own computer, or an address that only hides a bare IP address.

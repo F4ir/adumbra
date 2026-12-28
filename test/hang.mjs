@@ -1,4 +1,4 @@
-// Umbra renews itself while pages start to load. The browser can leave a tab hanging then. Does Umbra free it, and does its own restart wait for a quiet moment? node test/hang.mjs [ext]
+// Adumbra renews itself while pages start to load. The browser can leave a tab hanging then. Does Adumbra free it, and does its own restart wait for a quiet moment? node test/hang.mjs [ext]
 import http from 'node:http'; import { edge, sleep } from './edge.mjs'; setTimeout(() => { console.log('STOP'); process.exit(1); }, 100000).unref();
 let ok = 0, bad = 0; const t = (n, v, x = '') => { v ? ok++ : bad++; console.log((v ? 'ok   ' : 'FAIL ') + n + (v ? '' : '  ' + JSON.stringify(x))); };
 const srv = http.createServer((q, r) => { r.setHeader('content-type', 'text/html'); setTimeout(() => r.end('<title>x</title><h1>Site</h1>'), q.url.startsWith('/slow') ? 1500 : 0); }).listen(0);

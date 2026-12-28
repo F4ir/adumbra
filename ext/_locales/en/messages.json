@@ -1,6 +1,6 @@
 {
   "name": {
-    "message": "Umbra"
+    "message": "Adumbra"
   },
   "description": {
     "message": "Fast, private ad blocker. Blocks ads, trackers, cookie notices and pop-ups, including on YouTube. No account needed."
@@ -9,6 +9,6 @@
     "message": "Hide something on the page"
   },
   "toggle": {
-    "message": "Umbra on or off for this site"
+    "message": "Adumbra on or off for this site"
   }
 }

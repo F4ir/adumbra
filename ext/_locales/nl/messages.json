@@ -1,6 +1,6 @@
 {
   "name": {
-    "message": "Umbra"
+    "message": "Adumbra"
   },
   "description": {
     "message": "Snelle adblocker die je privacy beschermt. Blokkeert advertenties, trackers, cookiemeldingen en pop-ups, ook op YouTube."
@@ -9,6 +9,6 @@
     "message": "Iets op de pagina verbergen"
   },
   "toggle": {
-    "message": "Umbra aan of uit op deze site"
+    "message": "Adumbra aan of uit op deze site"
   }
 }

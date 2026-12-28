@@ -29,4 +29,4 @@ const list = [
   ['sign out through the sign in window', `self.IdentityCredential?.disconnect?.({configURL:'${G}out.json',clientId:'x',accountHint:'a'}).catch(()=>{})`],
 ];
 for (const [n, x, from = S] of list) { await p.go(from); await sleep(200); hits = []; await b.cmd('Runtime.evaluate', { expression: `void(()=>{${x}})()`, userGesture: true }, p.s); await sleep(1300); const h = hits.filter(y => !/^forum/.test(y)); if (none) console.log((h.length ? 'arrives ' : 'nothing ') + n); else { h.length ? bad++ : ok++; console.log((h.length ? 'FAIL ' : 'ok   ') + n + '  ' + (h.length ? JSON.stringify(h.slice(0, 5)) : '')); } }
-console.log(none ? 'without Umbra' : ok + ' ok, ' + bad + ' bad'); await b.stop(); process.exit(bad ? 1 : 0);
+console.log(none ? 'without Adumbra' : ok + ' ok, ' + bad + ' bad'); await b.stop(); process.exit(bad ? 1 : 0);

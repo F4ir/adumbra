@@ -1,5 +1,5 @@
 // A fake "I am not a robot" check puts a command on your clipboard and asks you to paste it. That command never gets there.
-// The page notices nothing: it thinks the copying worked. The other half, pasteask.js, lets Umbra tell you.
+// The page notices nothing: it thinks the copying worked. The other half, pasteask.js, lets Adumbra tell you.
 import { danger } from '../../lib/paste.js';
 (() => {
   const { apply } = Reflect, P = Promise, done = P.resolve, E = CustomEvent, doc = document, fire = EventTarget.prototype.dispatchEvent, ITER = Symbol.iterator;

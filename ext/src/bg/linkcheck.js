@@ -14,7 +14,7 @@ const T = {
     grab: 'Careful: this link is an IP grabber. It stores the address of whoever opens it.', spy: 'Careful: this link may show somebody who opens it.', bad: 'Do not open it: that site is on a list of dangerous sites.', fake: r => `Careful: that address looks like ${r}, but it is another site.`, open: 'Open', direct: 'Go straight there', close: 'Close' },
 };
 const own = u => new RegExp(HOME).test(u) || !hostOf(u).includes('.') || /(^|\.)(localhost|local|lan|internal|home\.arpa)$/.test(hostOf(u)) || /^\[/.test(hostOf(u)) || /^0\./.test(hostOf(u));
-// What Umbra knows about an address: 'bad', 'grab', 'spy', 'fake' or ''.
+// What Adumbra knows about an address: 'bad', 'grab', 'spy', 'fake' or ''.
 async function kind(url) {
   const host = hostOf(url), names = chain(host), dyn = await saved('dyn'), any = list => { const s = new Set(list); return names.some(h => s.has(h)); };
   if (any(dyn?.docs ?? []) || any((await data('data/hosts.txt')).split('\n'))) return 'bad';

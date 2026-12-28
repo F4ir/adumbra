@@ -55,7 +55,7 @@ function show(id, t, c, quiet) {
 export async function icons() {
   const c = await getCfg(), on = isOn(c), p = on ? 'icons/' : 'icons/off-';
   await api.action.setIcon({ path: { 16: p + '16.png', 32: p + '32.png', 48: p + '48.png' } }).catch(() => {});
-  const quiet = await incognitoOn(); await api.action.setTitle({ title: quiet ? isNl(c) ? 'Umbra, incognito-stand staat aan' : 'Umbra, incognito mode is on' : 'Umbra' }).catch(() => {});
+  const quiet = await incognitoOn(); await api.action.setTitle({ title: quiet ? isNl(c) ? 'Adumbra, incognito-stand staat aan' : 'Adumbra, incognito mode is on' : 'Adumbra' }).catch(() => {});
   await api.action.setBadgeBackgroundColor({ color: quiet ? '#a85f06' : '#6d3bff' }).catch(() => {});
   await api.action.setBadgeTextColor?.({ color: '#ffffff' })?.catch(() => {});
   await restore(); for (const id of tabs.keys()) badge(id);

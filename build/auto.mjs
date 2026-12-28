@@ -1,4 +1,4 @@
-// Keeps Umbra up to date by itself: node build/auto.mjs [--now]
+// Keeps Adumbra up to date by itself: node build/auto.mjs [--now]
 // Builds in a separate folder, tests that in a real browser without a window, and only then replaces the version in use.
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync, spawnSync } from 'node:child_process'; import { download } from './get.mjs'; import { place } from './place.mjs';
 const dir = import.meta.dirname, root = path.resolve(dir, '..'), V = path.join(dir, 'vendor'), DAY = 864e5, P = (...a) => path.join(...a);

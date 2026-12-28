@@ -8,7 +8,7 @@ const TRACE = '^https?://[^/?#]+/+cdn-cgi/+trace|^https?://httpbin\\.org/ip';
 export const ASK = [{ requestDomains: [...LOOKUP, ...CHAT] }, { regexFilter: TRACE }, { regexFilter: HOOK }];
 const hook = new RegExp(HOOK, 'i'), trace = new RegExp(TRACE, 'i');
 export const kindOf = (url, host) => hook.test(url) || CHAT.includes(host) ? 'hook' : trace.test(url) || LOOKUP.some(h => host === h || host.endsWith('.' + h)) ? 'ip' : '';
-// Sites that are about where you are. Umbra stays out of the way there, the browser itself asks for permission.
+// Sites that are about where you are. Adumbra stays out of the way there, the browser itself asks for permission.
 export const PLACES = 'openstreetmap.org waze.com maps.apple.com here.com komoot.com komoot.nl 9292.nl ns.nl anwb.nl flitsmeister.com flitsmeister.nl belgiantrain.be thuisbezorgd.nl takeaway.com lieferando.de just-eat.co.uk ubereats.com uber.com deliveroo.co.uk deliveroo.be doordash.com dominos.nl dominos.be newyorkpizza.nl bolt.eu felyx.com go-sharing.com buienradar.nl buienradar.be buienalarm.nl weeronline.nl weer.nl weerplaza.nl knmi.nl meteo.be weather.com accuweather.com windy.com yr.no'.split(' ');
 const GOOGLE = 'com nl be de fr es it co.uk'.split(' ');
 export const MAPS = [...GOOGLE.flatMap(x => [`*://*.google.${x}/maps*`, `*://maps.google.${x}/*`]), '*://*.bing.com/maps*'];

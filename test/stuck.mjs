@@ -1,4 +1,4 @@
-// "Do not allow" that does not work out: does Umbra say so clearly, does it keep your address to itself, and can you always go on? node test/stuck.mjs [ext] [folder for pictures]
+// "Do not allow" that does not work out: does Adumbra say so clearly, does it keep your address to itself, and can you always go on? node test/stuck.mjs [ext] [folder for pictures]
 import http from 'node:http'; import https from 'node:https'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { edge, sleep } from './edge.mjs';
 setTimeout(() => { console.log('STOP'); process.exit(1); }, 100000).unref(); let ok = 0, bad = 0; const t = (n, v, x = '') => { v ? ok++ : bad++; console.log((v ? 'ok   ' : 'FAIL ') + n + '  ' + (v ? '' : JSON.stringify(x))); };
 let hits = [], other = [], asked = [], delay = 0;

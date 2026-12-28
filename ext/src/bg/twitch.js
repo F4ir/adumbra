@@ -20,11 +20,11 @@ export const checkTwitch = () => line(async () => {
   return put({ n: x.n, r, checked: Date.now(), ...(same ? {} : { changed: Date.now(), calm: 0 }) });
 });
 let busy;
-// why: ad = something in the stream that Umbra does not know, stuck = the stream stands still.
+// why: ad = something in the stream that Adumbra does not know, stuck = the stream stands still.
 export async function twTrouble(why) {
   const was = await twState(), s = await put({ [why]: Date.now() }), c = await getCfg();
   if (c.updates && !(Date.now() - (s.checked ?? 0) < 15 * MIN)) { busy ??= checkTwitch().catch(() => put({ checked: Date.now() - 10 * MIN })).finally(() => { busy = undefined; }); const n = await busy; if (n?.changed > Date.now() - MIN) return { again: true }; }
-  // Nothing newer: then Umbra stays out of the way for six hours, so the streams keep playing. Only after the second time, one time can be the connection.
+  // Nothing newer: then Adumbra stays out of the way for six hours, so the streams keep playing. Only after the second time, one time can be the connection.
   if (why === 'stuck' && !(was.calm > Date.now()) && Date.now() - (was.stuck ?? 0) < 60 * MIN) { await put({ calm: Date.now() + 360 * MIN }); return { again: true }; }
   return {};
 }

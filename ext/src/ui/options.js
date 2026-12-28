@@ -73,7 +73,7 @@ const pagePrivacy = () => [
   opts(t.c_more, t.c_moreH, flip('webrtc', t.webrtc, t.webrtcH), flip('thirdParty', t.third, t.thirdH)),
 ];
 const ago = x => { const m = Math.round((Date.now() - x) / 6e4), f = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }); return m < 2 ? t.justNow : m < 60 ? f.format(-m, 'minute') : m < 2880 ? f.format(-Math.round(m / 60), 'hour') : f.format(-Math.round(m / 1440), 'day'); };
-// Does YouTube or Twitch work, and what did Umbra repair by itself?
+// Does YouTube or Twitch work, and what did Adumbra repair by itself?
 function status(id, info, words) {
   const x = k => t[words + k] ?? t['st' + k], y = info ?? {}, calm = y.calm > Date.now() || y.off, last = Math.max(y.stuck ?? 0, y.ad ?? 0), state = calm ? 'Calm' : last > (y.ok ?? 0) ? 'Fix' : y.ok ? 'Good' : 'Wait';
   const lines = [[x('Ok'), y.ok], [t.stCheck, y.checked], [t.stNew, y.changed], [t.stTrouble, last || 0]].filter(x => x[1]);
@@ -123,8 +123,8 @@ function pageLook() {
     h('.card.opts', opt(t.theme, '', seg([['dark', t.dark], ['light', t.light], ['auto', t.auto]], cfg.theme, v => lk({ theme: v }))), opt(t.accent, '', h('.chips', Object.entries(accents).map(([k, a]) => h('button.sw', { type: 'button', 'aria-label': k, 'aria-pressed': String(cfg.accent === k), style: `background-color:${a[0]}`, onclick: () => lk({ accent: k }) })))), opt(t.lang, '', seg([['', t.langAuto], ['nl', 'Nederlands'], ['en', 'English']], cfg.lang, v => lk({ lang: v }))), flip('badge', t.badge, t.badgeH)),
   ];
 }
-// A new version of Umbra itself. The filter rules do not need this, they come by themselves.
-// Umbra may only write in its own folder after you pointed at it. Firefox and Brave cannot do this at all, there it stays by hand.
+// A new version of Adumbra itself. The filter rules do not need this, they come by themselves.
+// Adumbra may only write in its own folder after you pointed at it. Firefox and Brave cannot do this at all, there it stays by hand.
 const ONE = !FIREFOX && !STORE && typeof showDirectoryPicker === 'function' && !chrome.extension.inIncognitoContext;
 let folder, busy = false;
 async function pick() {
@@ -156,7 +156,7 @@ function pageApp() {
   const when = dyn?.time ? t.updLast(new Date(dyn.time).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' })) : t.updNever(date(info.built, { day: 'numeric', month: 'long', year: 'numeric' }));
   const upd = async e => { const b = e.currentTarget; b.disabled = true; say('upd', t.updBusy); try { const r = await send({ what: 'update' }); say('upd', t.updDone(r.lines), 'ok'); } catch { say('upd', t.updBad, 'bad'); } await refresh(); };
   const file = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => { try { const x = JSON.parse(await file.files[0].text()); if (x?.umbra !== 1) throw 0; say('bak', t.loading); await send({ what: 'restore', cfg: x.cfg }); draft = null; say('bak', t.importOk, 'ok'); await refresh(); } catch { say('bak', t.importBad, 'bad'); } } });
-  const exp = () => { const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ umbra: 1, cfg }, null, 2)], { type: 'application/json' })), download: `umbra-${day()}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
+  const exp = () => { const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify({ umbra: 1, cfg }, null, 2)], { type: 'application/json' })), download: `adumbra-${day()}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); };
   return [h('h1', t.nav_app), versionCard(),
     h('.card.opts', flip('updates', t.upd, t.updH), h('.opt', h('div', h('b', when), msg('upd')), h('button.btn', { type: 'button', onclick: upd }, icon('reload'), t.updNow))),
     h('.card', h('h2', t.backup), h('p', t.backupH), h('.chips', h('button.btn', { type: 'button', onclick: exp }, t.export), h('button.btn', { type: 'button', onclick: () => file.click() }, t.import), file), msg('bak')),
@@ -177,9 +177,9 @@ function found() {
 }
 const body = p => h('main', full.length ? h('.card.newrow', { role: 'status' }, h('div', h('b', t.full), h('p', t.fullH))) : '', (query.trim() ? found() : BODY[p]()).flat(9).filter(Boolean));
 function draw() {
-  look(cfg); document.title = 'Umbra'; const p = now(), on = isOn(cfg), y = scrollY, typing = document.activeElement?.matches('.find');
+  look(cfg); document.title = 'Adumbra'; const p = now(), on = isOn(cfg), y = scrollY, typing = document.activeElement?.matches('.find');
   const search = h('input.find', { type: 'search', placeholder: t.find, 'aria-label': t.find, value: query, autocomplete: 'off', spellcheck: false, oninput: () => { query = search.value; document.querySelector('main').replaceWith(body(now())); for (const b of document.querySelectorAll('.nav')) if (query.trim()) b.removeAttribute('aria-current'); else if (b.dataset.id === now()) b.setAttribute('aria-current', 'page'); }, onkeydown: e => { if (e.key === 'Escape') { query = ''; draw(); } } });
-  document.body.replaceChildren(h('.app', h('nav', h('.brand', eclipse(34, [], on), 'Umbra'), search, PAGES.map(([id, ic, part]) => [part ? h('.part', t[part]) : null, h('button.nav', { type: 'button', 'data-id': id, 'aria-current': id === p && !query.trim() ? 'page' : undefined, onclick: () => go(id) }, icon(ic), h('span', t['nav_' + id]), id === 'app' && news ? h('i.new', { title: t.nvYes(news) }) : null)]),
+  document.body.replaceChildren(h('.app', h('nav', h('.brand', eclipse(34, [], on), 'Adumbra'), search, PAGES.map(([id, ic, part]) => [part ? h('.part', t[part]) : null, h('button.nav', { type: 'button', 'data-id': id, 'aria-current': id === p && !query.trim() ? 'page' : undefined, onclick: () => go(id) }, icon(ic), h('span', t['nav_' + id]), id === 'app' && news ? h('i.new', { title: t.nvYes(news) }) : null)]),
     h('.power', h('span', on ? t.masterOn : cfg.on ? t.paused : t.masterOff), toggle(on, t.master, async v => { await set({ on: v, pauseUntil: 0 }); draw(); })), h('.by', 'made by F4ir', DONATE ? [' · ', h('button.link', { type: 'button', onclick: donate }, t.give)] : null)), body(p)));
   scrollTo(0, y); if (typing) { search.focus(); search.setSelectionRange(query.length, query.length); }
 }

@@ -1,4 +1,4 @@
-// Is there a newer Umbra on GitHub? It cannot replace its own files, so it says so once at the bottom right of the screen.
+// Is there a newer Adumbra on GitHub? It cannot replace its own files, so it says so once at the bottom right of the screen.
 import { api, isNl } from '../../lib/shared.js';
 import { getCfg } from './state.js';
 import { NEWEST, newer } from '../../lib/links.js';
@@ -13,7 +13,7 @@ export async function checkVersion(tell = true) {
 }
 async function show(v) {
   const c = await getCfg(), nl = isNl(c);
-  await api.notifications.create('version', { type: 'basic', iconUrl: chrome.runtime.getURL('icons/128.png'), title: nl ? `Umbra ${v} staat klaar` : `Umbra ${v} is ready`, message: nl ? 'Klik hier om bij te werken.' : 'Click here to update.' });
+  await api.notifications.create('version', { type: 'basic', iconUrl: chrome.runtime.getURL('icons/128.png'), title: nl ? `Adumbra ${v} staat klaar` : `Adumbra ${v} is ready`, message: nl ? 'Klik hier om bij te werken.' : 'Click here to update.' });
 }
 // Just updated with one click? The settings page went away with the old version, so it opens again and says that it worked.
 export async function renewed() { const { again } = await api.storage.local.get('again'); if (!again) return; await api.storage.local.remove('again'); if (again === now()) await api.tabs.create({ url: chrome.runtime.getURL('options.html?new#app') }); }

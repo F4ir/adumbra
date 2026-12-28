@@ -20,5 +20,5 @@ u = await go('http://gewoon.nl/frame'); t('only looks at the page itself, not at
 u = await go('http://discord-gift.grabify-link.com/x'); t('an IP grabber keeps its own warning', /blocked\.html\?ip/.test(u), u);
 // Somebody makes up a warning, to send you to a site of their own.
 u = await go(`chrome-extension://${b.id}/blocked.html?fake#http://discord.com/`); const txt = await p.js('document.body.innerText'); t('a made up warning about the real site names no other site', !/lijkt op/.test(txt), txt);
-await set({ fake: false }); await sleep(500); await go('http://gewoon.nl/'); u = await go(F); t('switched off: opens', u === F, u); await set({ fake: true, off: ['dlscord.com'] }); await sleep(500); await go('http://gewoon.nl/'); u = await go(F); t('Umbra off for that site: opens', u === F, u);
+await set({ fake: false }); await sleep(500); await go('http://gewoon.nl/'); u = await go(F); t('switched off: opens', u === F, u); await set({ fake: true, off: ['dlscord.com'] }); await sleep(500); await go('http://gewoon.nl/'); u = await go(F); t('Adumbra off for that site: opens', u === F, u);
 t('no errors', !b.seen.length, b.seen.slice(0, 3)); console.log(ok + ' ok, ' + bad + ' bad'); await b.stop(); process.exit(bad ? 1 : 0);

@@ -1,4 +1,4 @@
-// Reads what Umbra keeps for itself. A crash or a full disk can damage one of these, and that must never stop the rest: what is wrong counts as not there, and gets made again.
+// Reads what Adumbra keeps for itself. A crash or a full disk can damage one of these, and that must never stop the rest: what is wrong counts as not there, and gets made again.
 import { api } from '../../lib/shared.js';
 const obj = v => !!v && typeof v === 'object' && !Array.isArray(v), arr = Array.isArray, text = v => typeof v === 'string', num = Number.isFinite, texts = v => arr(v) ? v.filter(text) : undefined;
 const part = p => obj(p) && text(p.kind) && [p.rules, p.broad, p.off, p.on, p.scriptlets].every(arr) && [p.hosts, p.regexHosts, p.generic].every(obj) && p.rules.every(r => obj(r) && obj(r.action) && obj(r.condition)) && p.scriptlets.every(s => obj(s) && [s.a, s.m, s.x].every(arr));

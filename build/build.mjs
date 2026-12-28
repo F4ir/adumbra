@@ -157,7 +157,7 @@ async function make(target) {
   // After an update a page that was still open keeps its old scripts. Those may not fill the error list.
   const quiet = (s, n) => { const x = s.split('chrome.runtime.sendMessage('); if (x.length !== n + 1) throw new Error('other messages than expected: ' + (x.length - 1)); return x.join('(async m => { try { return await chrome.runtime.sendMessage(m); } catch { } })('); };
   w('content/procedural.js', quiet(fs.readFileSync(path.join(V, 'ubo/platform/mv3/extension/js/scripting/css-api.js'), 'utf8') + '\n' + fs.readFileSync(path.join(V, 'ubo/platform/mv3/extension/js/scripting/css-procedural-api.js'), 'utf8'), 3));
-  // Nobody in Umbra listens to its line to the background, and right after an update it gives an error.
+  // Nobody in Adumbra listens to its line to the background, and right after an update it gives an error.
   const noLine = s => { const x = s.split('chrome.runtime.connect({ name: `instance-${consent.id}` });'); if (x.length !== 2) throw new Error('autoconsent connects in another way now'); return x.join(''); };
   // A page can be without a head, or without anything at all. These two then stopped with an error. On a slow computer an answer can come too late, that is nothing to report.
   const calm = s => { for (const [a, b] of [['throw new Error(`${selector} did not match any elements`);', 'return Promise.reject(new Error("nothing there"));'], ['parent.appendChild(css);', 'parent?.appendChild(css);'], ['console.warn("no eval #", id);', '']]) { if (s.split(a).length !== 2) throw new Error('autoconsent changed: ' + a); s = s.replace(a, () => b); } return s; };
@@ -190,12 +190,12 @@ async function make(target) {
 const outs = [];
 for (const t of ['chrome', 'firefox', ...(process.argv.includes('--store') ? ['store'] : [])]) { const o = await make(t); outs.push(to ? o : place(o, path.join(root, 'out', path.basename(o)))); }
 if (!to) fs.rmSync(work, { recursive: true, force: true });
-// The two files people download, each with one folder in it.
-if (process.argv.includes('--zip')) for (const o of outs) {
-  const shop = o.endsWith('store'), name = o.endsWith('firefox') ? 'Umbra-Firefox' : shop ? 'Umbra-Store' : 'Umbra', tmp = fs.mkdtempSync(path.join(path.dirname(o), '.zip-')), z = path.join(path.dirname(o), name + '.zip');
+// The two files people download, each with one folder in it. Until 1.16.1 Adumbra was called Umbra. Those versions look for Umbra.zip, so that one is made too.
+if (process.argv.includes('--zip')) for (const o of outs) for (const name of o.endsWith('firefox') ? ['Adumbra-Firefox'] : o.endsWith('store') ? ['Adumbra-Store'] : ['Adumbra', 'Umbra']) {
+  const shop = o.endsWith('store'), tmp = fs.mkdtempSync(path.join(path.dirname(o), '.zip-')), z = path.join(path.dirname(o), name + '.zip');
   // The browser makes _metadata itself.
   fs.cpSync(o, path.join(tmp, name), { recursive: true, filter: f => path.basename(f) !== '_metadata' }); fs.rmSync(z, { force: true });
   // Windows has its own tar that can make a zip, the one from Git cannot.
   if (process.platform === 'win32') execFileSync(path.join(process.env.SystemRoot, 'System32/tar.exe'), ['-a', '-c', '-f', z, ...(shop ? fs.readdirSync(path.join(tmp, name)) : [name])], { cwd: shop ? path.join(tmp, name) : tmp }); else execFileSync('zip', ['-qr', z, shop ? '.' : name], { cwd: shop ? path.join(tmp, name) : tmp });
-  fs.rmSync(tmp, { recursive: true, force: true }); log(path.basename(z), version, (fs.statSync(z).size / 1e6).toFixed(1) + ' MB', name === 'Umbra' ? sign(z, version) ? 'signed' : 'NOT signed, no key' : '');
+  fs.rmSync(tmp, { recursive: true, force: true }); log(path.basename(z), version, (fs.statSync(z).size / 1e6).toFixed(1) + ' MB', /^(Adumbra|Umbra)$/.test(name) ? sign(z, version) ? 'signed' : 'NOT signed, no key' : '');
 }

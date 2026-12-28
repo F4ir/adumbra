@@ -1,6 +1,6 @@
 // Ads in live streams on Twitch. They are inside the stream itself: the list of video parts gets ad parts between the real ones.
-// Whether a connection gets an ad is decided for each connection, so Umbra looks for one without. The real parts have the same time everywhere, so the player does not notice the change.
-// What Umbra has to know about Twitch. When Twitch changes something, a new set comes in by itself (bg/twitch.js), without a new version of Umbra. Only words to look for, never code.
+// Whether a connection gets an ad is decided for each connection, so Adumbra looks for one without. The real parts have the same time everywhere, so the player does not notice the change.
+// What Adumbra has to know about Twitch. When Twitch changes something, a new set comes in by itself (bg/twitch.js), without a new version of Adumbra. Only words to look for, never code.
 export const RULES = {
   ads: ['twitch-stitched-ad', 'stitched-ad-', 'X-TV-TWITCH-AD'], live: ['live'], // the marks of an ad in the list, and the name of a real part
   list: 'https://usher.ttvnw.net/', path: '/channel/hls/', worker: ['ivs', 'wasmworker'], // the list of qualities, and how to know the worker of the player
@@ -32,7 +32,7 @@ export function tools(R) {
       else if (l.startsWith('#EXT-X-TWITCH-PREFETCH:')) next.push(l);
       else if (/^#EXT-X-TWITCH-(ELAPSED|TOTAL)-SECS:/.test(l) || l === '#EXT-X-ENDLIST' || /^#EXT-X-DATERANGE:.*CLASS="(timestamp|twitch-session)"/.test(l)) keep.push(l);
     }
-    // Without the mark of an ad every part counts as real, whatever its name is. But it is odd, and then Umbra looks for new rules.
+    // Without the mark of an ad every part counts as real, whatever its name is. But it is odd, and then Adumbra looks for new rules.
     const odd = segs.some(s => !s.live) && !R.ads.some(w => text.includes(w)); if (odd) for (const s of segs) s.live = true;
     return { odd, segs, next, keep, target, version, ad: segs.some(s => !s.live), running: segs.length > 0 && !segs.at(-1).live };
   };

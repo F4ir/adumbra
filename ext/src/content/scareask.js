@@ -1,4 +1,4 @@
-// Looks at what the page says as soon as it does something these fake virus pages do, see lib/scare.js. Then Umbra takes you away from it.
+// Looks at what the page says as soon as it does something these fake virus pages do, see lib/scare.js. Then Adumbra takes you away from it.
 import { LONG, plain, scary, verdict } from '../../lib/scare.js';
 import { tell } from './tell.js';
 (() => {

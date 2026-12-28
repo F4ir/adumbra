@@ -46,7 +46,7 @@ function incog() {
   if (inc && menu === 'inc') return h('section.help', h('p', t.incAsk(inc.tabs)), h('.two', h('button.btn.go', { type: 'button', onclick: off }, t.incStop), h('button.btn', { type: 'button', onclick: () => { menu = ''; draw(); } }, t.incStay)));
   return h('section', h('.row.inc', icon('mask'), h('span', t.inc, h('small', inc ? t.incOn(new Date(inc.since).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })) : t.incH)), toggle(!!inc, t.inc, async v => { if (v) ({ inc } = await send({ what: 'incognito', on: true })); else menu = 'inc'; draw(); })));
 }
-// The site does not work: first only without the page scripts, then without Umbra.
+// The site does not work: first only without the page scripts, then without Adumbra.
 function help() {
   const hst = host(), soft = inList(hst, cfg.soft), yt = YT.test(hst);
   const set = async on => { await list('soft', on); menu = ''; reload(); draw(); }, off = async () => { cfg = await send({ what: 'site', host: hst, off: true }); menu = ''; reload(); draw(); };
@@ -77,7 +77,7 @@ function draw() {
   document.body.classList.toggle('low', on && menu === 'tools' || menu === 'inc');
   document.body.classList.toggle('full', gs.length > 1 && !menu); document.body.classList.toggle('tight', gs.length > 1 && !menu && on && !!channel && facts.length > 0);
   document.body.replaceChildren(...[
-    h('header', eclipse(26), h('span', 'Umbra', h('small.by', 'made by F4ir')), h('button.btn.bare', { type: 'button', title: t.dash, 'aria-label': t.dash, onclick: () => page('home') }, icon('chart')), h('button.btn.bare', { type: 'button', title: t.settings, 'aria-label': t.settings, onclick: () => page('block') }, icon('gear'))),
+    h('header', eclipse(26), h('span', 'Adumbra'), h('button.btn.bare', { type: 'button', title: t.dash, 'aria-label': t.dash, onclick: () => page('home') }, icon('chart')), h('button.btn.bare', { type: 'button', title: t.settings, 'aria-label': t.settings, onclick: () => page('block') }, icon('gear'))),
     news ? h('button.upd', { type: 'button', onclick: () => page('app') }, h('span', t.nvYes(news)), h('b', t.nvOpen)) : '',
     hero, may ? '' : h('section.help', h('p', t.mayH), h('.two', h('button.btn.go', { type: 'button', onclick: allow }, t.mayGo))), facts.length ? h('.facts', facts.map(f => h('span', f))) : '',
     on && channel && !['tools', 'help'].includes(menu) ? h('section', h('.row.chan', { title: channel.name }, h('span', t.channel(channel.name), h('small', t.channelHint)), toggle(cfg.channels.some(c => c.id === channel.id), t.channel(channel.name), async v => { cfg = await send({ what: 'set', cfg: { channels: v ? [...cfg.channels, channel] : cfg.channels.filter(c => c.id !== channel.id) } }); reload(); }))) : '',

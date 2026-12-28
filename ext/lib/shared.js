@@ -2,7 +2,7 @@
 import { cleanChannels } from './channels.js';
 import { cleanParts } from './parts.js';
 export const api = globalThis.browser ?? globalThis.chrome;
-// Private windows get a copy of Umbra of their own, otherwise the browser does not show the warning page there. The normal copy does the shared work: updates and settings of the browser.
+// Private windows get a copy of Adumbra of their own, otherwise the browser does not show the warning page there. The normal copy does the shared work: updates and settings of the browser.
 export const PRIVATE = api?.extension?.inIncognitoContext === true;
 export const BUCKETS = 1024;
 export function bucketOf(host) { let h = 5381; for (let i = 0; i < host.length; i++) h = (h * 33 ^ host.charCodeAt(i)) >>> 0; return h % BUCKETS; }

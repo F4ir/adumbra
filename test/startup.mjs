@@ -1,5 +1,5 @@
 // Use real endings: the browser itself treats .example differently at the start.
-// You click a link in another program while the browser is still closed. Is Umbra there in time? Runs on Linux, with an extension that is installed for good. node startup.mjs [ext]
+// You click a link in another program while the browser is still closed. Is Adumbra there in time? Runs on Linux, with an extension that is installed for good. node startup.mjs [ext]
 import { spawn } from 'node:child_process'; import { createRequire } from 'node:module'; import http from 'node:http'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path'; const sleep = ms => new Promise(r => setTimeout(r, ms)), { chromium } = createRequire(process.env.NODE_PATH + '/')('playwright');
 setTimeout(() => { console.log('STOP'); process.exit(1); }, 100000).unref(); let ok = 0, bad = 0, hits = []; const t = (n, v, x = '') => { v ? ok++ : bad++; console.log((v ? 'ok   ' : 'FAIL ') + n + '  ' + (v ? '' : JSON.stringify(x))); };
 const srv = http.createServer((q, r) => { if (/first|later/.test(q.url)) hits.push(q.headers.host + q.url); r.setHeader('content-type', 'text/html'); r.end('<title>x</title>x'); }).listen(0); await sleep(50);

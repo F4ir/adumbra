@@ -1,4 +1,4 @@
-// Network rules: which lists are on, sites where Umbra is off, unsafe sites, own rules.
+// Network rules: which lists are on, sites where Adumbra is off, unsafe sites, own rules.
 import { api, hostOf, isOn, PRIVATE } from '../../lib/shared.js';
 import { GRAB_NAME, hidden, HOME, maybe, SPY } from '../../lib/grab.js';
 import { ASK, PLACES } from '../../lib/where.js';

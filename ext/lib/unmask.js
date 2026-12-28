@@ -1,5 +1,5 @@
 // Where does an IP grabber send you? Another service opens the link, so the grabber sees that service and not you.
-// Only services that do not pass on your address: test/services.mjs checks that. Always a plain GET: with a POST the browser adds the number of your Umbra. When one is down, busy or gone, the next one takes over.
+// Only services that do not pass on your address: test/services.mjs checks that. Always a plain GET: with a POST the browser adds the number of your Adumbra. When one is down, busy or gone, the next one takes over.
 import { hostOf, noWww, site } from './shared.js';
 import { HOME } from './grab.js';
 const E = encodeURIComponent, WAIT = 4000, LIMIT = 15000;

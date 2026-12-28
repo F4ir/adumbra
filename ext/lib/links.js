@@ -1,9 +1,9 @@
-// Where Umbra lives on the internet.
-const REPO = 'F4ir/umbra';
+// Where Adumbra lives on the internet.
+const REPO = 'F4ir/adumbra';
 export const NEWEST = `https://api.github.com/repos/${REPO}/releases/latest`;
 export const DOWNLOAD = `https://github.com/${REPO}/releases/latest`;
 export const FILES = v => `https://github.com/${REPO}/releases/download/v${v}/`;
-// Rules that change more often than Umbra itself.
+// Rules that change more often than Adumbra itself.
 export const LIVE = `https://raw.githubusercontent.com/${REPO}/main/live/`;
 // The page for people who want to give something. Empty: no button.
 export const DONATE = '';

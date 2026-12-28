@@ -1,4 +1,4 @@
-// Ways for a page to look up your IP address or to send it to somebody's chat. Umbra has to stop them all, and leave normal things alone. node test/lookup.mjs [ext]
+// Ways for a page to look up your IP address or to send it to somebody's chat. Adumbra has to stop them all, and leave normal things alone. node test/lookup.mjs [ext]
 import http from 'node:http'; import { edge, sleep } from './edge.mjs'; setTimeout(() => { console.log('STOP'); process.exit(1); }, 60000).unref();
 let ok = 0, bad = 0; const t = (n, v, x = '') => { v ? ok++ : bad++; console.log((v ? 'ok   ' : 'FAIL ') + n + '  ' + (v ? '' : JSON.stringify(x))); };
 const srv = http.createServer((q, r) => { r.setHeader('content-type', 'text/html'); r.end('<title>site</title>site'); }).listen(0); await sleep(50); const S = 'http://pagina.localhost:' + srv.address().port + '/';

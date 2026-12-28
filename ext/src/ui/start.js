@@ -1,4 +1,4 @@
-// The page people open from the folder to add Umbra to their browser. A page may not open the extensions page itself, so it copies the address.
+// The page people open from the folder to add Adumbra to their browser. A page may not open the extensions page itself, so it copies the address.
 import { t } from '../../lib/i18n.js';
 import { eclipse, h, look } from './base.js';
 look({ lang: '', theme: 'auto', accent: 'violet' }); document.title = t.go0;

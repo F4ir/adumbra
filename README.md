@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="ext/icons/128.png" width="96" alt="Umbra">
+  <img src="ext/icons/128.png" width="96" alt="Adumbra">
 </p>
 
-<h1 align="center">Umbra</h1>
+<h1 align="center">Adumbra</h1>
+
+<p align="center"><i>Called Umbra until version 1.16.1. Same maker, same extension, new name.</i></p>
 
 <p align="center">An ad blocker for Edge, Chrome, Brave and Firefox.<br>Also blocks trackers, cookie notices, pop-ups and IP grabbers, and keeps working on YouTube.</p>
 
@@ -15,15 +17,15 @@
 
 ---
 
-Most ad blockers keep their best parts for a paid version, or let some ads through because a company paid for it. Umbra does neither. Everything is on from the start, there is no account, and what you visit stays in your browser.
+Most ad blockers keep their best parts for a paid version, or let some ads through because a company paid for it. Adumbra does neither. Everything is on from the start, there is no account, and what you visit stays in your browser.
 
-<p align="center"><img src="docs/screenshots/menu.png" width="372" alt="The Umbra menu on a news site"></p>
+<p align="center"><img src="docs/screenshots/menu.png" width="372" alt="The Adumbra menu on a news site"></p>
 
 ## What it does
 
 **Blocking**
 - Ads, trackers and dangerous sites, with the same filter lists uBlock Origin uses. Sponsored results in Google, Bing and DuckDuckGo go too.
-- Cookie notices: Umbra clicks "reject" for you.
+- Cookie notices: Adumbra clicks "reject" for you.
 - Pop-ups and windows a site opens by itself. Links you click, signing in and paying keep working.
 - Redirects to ad sites, also through a detour. Do you go to such a site yourself? Then it just opens.
 - Sites hardly notice there is a blocker, so you rarely get asked to turn it off.
@@ -35,29 +37,29 @@ Most ad blockers keep their best parts for a paid version, or let some ads throu
 - Google Images can get its button back that opens the picture itself, next to "Visit". Also a switch in the settings.
 
 **IP grabbers**
-- Someone sends you a link, you click it, and they have your IP address. Umbra stops links like Grabify and IPLogger before your browser connects to them.
+- Someone sends you a link, you click it, and they have your IP address. Adumbra stops links like Grabify and IPLogger before your browser connects to them.
 - Also works through short links, and for hidden pictures on other pages.
-- Not sure? Then Umbra says so. Links to visitor-logging services, tunnels to somebody's own computer, bare IP addresses and links that look like a grabber get a warning first.
-- It only sees your IP address after you choose Allow. With Do not allow you still get where the link goes: another service opens the link for you, so the grabber sees that service and not you. Umbra knows four of them (unshorten.me, redirectcheck.org, domainee.dev and microlink.io). If one is down or too busy, it tries the next. The service that helps you does get to see the link.
+- Not sure? Then Adumbra says so. Links to visitor-logging services, tunnels to somebody's own computer, bare IP addresses and links that look like a grabber get a warning first.
+- It only sees your IP address after you choose Allow. With Do not allow you still get where the link goes: another service opens the link for you, so the grabber sees that service and not you. Adumbra knows four of them (unshorten.me, redirectcheck.org, domainee.dev and microlink.io). If one is down or too busy, it tries the next. The service that helps you does get to see the link.
 - If it does not work, you get a clear page that says so and why: no service answers, you have no internet, the link does not go anywhere else, or it is a download. The grabber still has not seen your IP address, and nothing opens until you choose.
-- You can let Umbra remember your choice for a link and change it under Sites in the settings.
+- You can let Adumbra remember your choice for a link and change it under Sites in the settings.
 - A site cannot trick you into Allow by making you click fast: Allow only works after a quiet moment.
 - Hidden pictures and frames on a bare IP address or a tunnel do not load, and a page cannot reach a grabber through the payment or sign in window of your browser.
 - What a site leaves behind after you chose Allow once is cleaned up, so you get the warning again the next time.
 
 **Private windows**
-- Works there too, once you allow it in the settings of your browser (Details of Umbra, then Allow in InPrivate or Allow in Incognito). Names of sites from a private window are not saved, unless you tick remember or change a setting for a site yourself.
+- Works there too, once you allow it in the settings of your browser (Details of Adumbra, then Allow in InPrivate or Allow in Incognito). Names of sites from a private window are not saved, unless you tick remember or change a setting for a site yourself.
 
 **Fake sites and tricks**
-- An address that looks like a well-known site, such as dlscord.com, gets a warning before you type your password there. Umbra compares the address on your own computer, nothing is sent.
-- A fake captcha that puts a command on your clipboard and asks you to press Windows + R does not get its way. Umbra stops the copying and asks you first. Sites where programmers copy commands, such as GitHub, just work.
-- A page that says your computer has a virus and that you have to call "Microsoft" is closed off before it fills your screen or locks your keyboard. Umbra looks at what the page says and what it does together, on your own computer. So films, games and articles about these pages just work.
+- An address that looks like a well-known site, such as dlscord.com, gets a warning before you type your password there. Adumbra compares the address on your own computer, nothing is sent.
+- A fake captcha that puts a command on your clipboard and asks you to press Windows + R does not get its way. Adumbra stops the copying and asks you first. Sites where programmers copy commands, such as GitHub, just work.
+- A page that says your computer has a virus and that you have to call "Microsoft" is closed off before it fills your screen or locks your keyboard. Adumbra looks at what the page says and what it does together, on your own computer. So films, games and articles about these pages just work.
 - Right-click a link and choose "Where does this link go?" to see where it ends up, without opening it.
 
 **Incognito mode in your normal browser**
-- One switch in the Umbra menu. You keep all your extensions, settings and logins, and just browse on.
+- One switch in the Adumbra menu. You keep all your extensions, settings and logins, and just browse on.
 - Turn it off and everything from that time is erased: history, recently closed tabs, the list of downloads, what you typed in forms, new cookies and new logins. Tabs you opened in the meantime close. What you had before stays.
-- Closing the browser also ends it. After a crash Umbra cleans up the next time you start.
+- Closing the browser also ends it. After a crash Adumbra cleans up the next time you start.
 - Good to know: a site where you were already logged in still knows that it is you, so what you watch on YouTube ends up in your YouTube history. What an old site changes in its own storage stays, and so does a permission you give in a question of the browser itself, such as for the camera. Downloaded files stay too. Your provider and the sites still see your IP address.
 
 **Location and IP address**
@@ -78,8 +80,8 @@ Most ad blockers keep their best parts for a paid version, or let some ads throu
   - **Repeat a part.** Click at the start and at the end, and that part keeps playing.
 
 **Twitch (beta)**
-- Ads in live streams. This is still being worked on, so it is off until you turn it on in the settings under Ads. Umbra looks for a connection to the same stream without an ad, and you do not notice the change. If every connection has the ad, it is cut out: you see no ad, but no picture either until it is over, often 15 to 30 seconds.
-- The rules for Twitch update themselves: every 3 hours, and right away when something goes wrong. No new version needed. Umbra only accepts rules signed by the maker. If a stream keeps getting stuck and there are no new rules yet, Umbra leaves Twitch alone for a few hours, so you can keep watching.
+- Ads in live streams. This is still being worked on, so it is off until you turn it on in the settings under Ads. Adumbra looks for a connection to the same stream without an ad, and you do not notice the change. If every connection has the ad, it is cut out: you see no ad, but no picture either until it is over, often 15 to 30 seconds.
+- The rules for Twitch update themselves: every 3 hours, and right away when something goes wrong. No new version needed. Adumbra only accepts rules signed by the maker. If a stream keeps getting stuck and there are no new rules yet, Adumbra leaves Twitch alone for a few hours, so you can keep watching.
 
 **Tools for every site**
 - Video speed from 0.25 to 3, volume up to 400%, and video in a floating window.
@@ -101,12 +103,12 @@ The numbers in the overview are examples. Every setting has its own tab, and you
 
 ## Install
 
-Umbra is not in a store, so your browser asks for one extra switch: Developer mode. It takes about a minute.
+Adumbra is not in a store, so your browser asks for one extra switch: Developer mode. It takes about a minute.
 
 **Edge, Chrome or Brave**
 
-1. Download `Umbra.zip` from the [latest release](../../releases/latest) and unpack it.
-2. Put the folder `Umbra` somewhere it can stay, for example in Documents. Your browser reads it from there.
+1. Download `Adumbra.zip` from the [latest release](../../releases/latest) and unpack it.
+2. Put the folder `Adumbra` somewhere it can stay, for example in Documents. Your browser reads it from there.
 3. Open `start-here.html` in that folder. It shows the last three clicks and copies the address and the folder for you.
 
 Turn off other ad blockers. Two at once makes sites slower and causes trouble on YouTube.
@@ -120,42 +122,42 @@ Open PowerShell and run these lines. They download the zip and unpack it in your
 
 ```powershell
 cd ~
-curl.exe -fLo Umbra.zip https://github.com/F4ir/umbra/releases/latest/download/Umbra.zip
-Expand-Archive Umbra.zip . -Force
-start Umbra\start-here.html
+curl.exe -fLo Adumbra.zip https://github.com/F4ir/adumbra/releases/latest/download/Adumbra.zip
+Expand-Archive Adumbra.zip . -Force
+start Adumbra\start-here.html
 ```
 
-The same lines also update Umbra.
+The same lines also update Adumbra.
 
 </details>
 
 **Firefox**
 
-Download `Umbra-Firefox.zip`, unpack it and open `start-here.html` in Firefox. Firefox removes Umbra again when you close the browser, because a permanent install needs a signature from Mozilla.
+Download `Adumbra-Firefox.zip`, unpack it and open `start-here.html` in Firefox. Firefox removes Adumbra again when you close the browser, because a permanent install needs a signature from Mozilla.
 
 **Updating**
 
 - Filter rules arrive by themselves, also for YouTube.
-- When there is a new version of Umbra, you get a message at the bottom right of your screen. Open Updates and backup in the settings and click Update. The first time you point at the folder Umbra is in, and your browser asks if Umbra may save there. After that it takes one click. Your settings are kept.
-- Every version is signed. Umbra checks that before it changes anything, so a download that does not come from the maker is refused.
+- When there is a new version of Adumbra, you get a message at the bottom right of your screen. Open Updates and backup in the settings and click Update. The first time you point at the folder Adumbra is in, and your browser asks if Adumbra may save there. After that it takes one click. Your settings are kept.
+- Every version is signed. Adumbra checks that before it changes anything, so a download that does not come from the maker is refused.
 - By hand works too, and is the only way in Brave and Firefox, or when the folder is in AppData: download the zip, unpack it over the old folder and click Restart. One click works from version 1.11.0 on.
 
 ## How it keeps working
 
 - The rules for YouTube are renewed every 3 hours, and right away when something goes wrong. All other lists once a day.
-- If a video does not start, Umbra tries another way by itself.
+- If a video does not start, Adumbra tries another way by itself.
 - If an ad still gets through, a safety net jumps to the end of it until there are new rules.
 
 ## What it cannot do
 
-- A fake site with a completely different name does not look like anything, so Umbra only knows it when it is on a list. Always check the address before you sign in.
+- A fake site with a completely different name does not look like anything, so Adumbra only knows it when it is on a list. Always check the address before you sign in.
 - A fake virus screen that is one big picture, without real text, is not recognised. The same goes for languages other than Dutch, English, German and French.
 - Every website you open sees your IP address, that is how the internet works. An IP grabber on an unknown, normal-looking domain cannot be recognised before you open it. If you do not trust a link, do not open it. A VPN hides your address everywhere.
-- Umbra turns off connecting to sites in advance, because that alone already shows your IP address. Pages may open a fraction later. It goes back to normal when you turn IP grabbers off in the settings.
+- Adumbra turns off connecting to sites in advance, because that alone already shows your IP address. Pages may open a fraction later. It goes back to normal when you turn IP grabbers off in the settings.
 
 ## Privacy
 
-Umbra collects nothing, has no server and no account. The statistics stay in your browser. It only goes online for this:
+Adumbra collects nothing, has no server and no account. The statistics stay in your browser. It only goes online for this:
 
 | Where | Why |
 |---|---|
@@ -179,13 +181,13 @@ npm ci
 node build.mjs --fresh --zip
 ```
 
-The extensions end up in `out/umbra` and `out/umbra-firefox`. `--fresh` fetches the newest filter lists, `--zip` also makes the two zips for a release, and `--store` a smaller version for the Chrome Web Store: only the blocker, without video tools and incognito mode. `Umbra.sig`, the signature, is only made with the key of the maker. If you publish your own version, make your own key and put its public half in `ext/lib/key.js`.
+The extensions end up in `out/umbra` and `out/umbra-firefox`, still under the old name. `--fresh` fetches the newest filter lists, `--zip` also makes the zips for a release (`Umbra.zip` is the same as `Adumbra.zip`, for versions that still look for the old name), and `--store` a smaller version for the Chrome Web Store: only the blocker, without video tools and incognito mode. `Adumbra.sig`, the signature, is only made with the key of the maker. If you publish your own version, make your own key and put its public half in `ext/lib/key.js`.
 
 | Folder | What |
 |---|---|
 | `ext` | The extension itself |
 | `build` | Turns `ext` and the filter lists into an extension for each browser |
-| `build/vendor` | The parts of uBlock Origin and autoconsent that Umbra uses |
+| `build/vendor` | The parts of uBlock Origin and autoconsent that Adumbra uses |
 | `test` | Tests in a real browser |
 
 The tests open a real Edge, Chrome or Firefox. On Windows, start with `node test/pc.mjs edge`. A few others:
@@ -198,23 +200,23 @@ The tests open a real Edge, Chrome or Firefox. On Windows, start with `node test
 | `test/memory.mjs` | Does it hold on to memory or to pages you closed? |
 | `test/sneak.mjs` | 60 ways a page can contact an IP grabber behind your back: are they all stopped? |
 | `test/warning.mjs` | Can fast clicking or a strange address fool the warning page? |
-| `test/stuck.mjs` | Does Umbra say it clearly when Do not allow does not work out, and can you always go on? |
+| `test/stuck.mjs` | Does Adumbra say it clearly when Do not allow does not work out, and can you always go on? |
 | `test/rare.mjs` | And 62 rare parts of the browser that hardly any site uses? |
 | `test/hidden.mjs` | And a file on your own computer, a hidden picture on a bare IP address, or something a grabber left behind? |
 | `test/windows.mjs` | Can a page get around the check on the payment and sign in windows? |
-| `test/startup.mjs` | Is Umbra in time when a link opens the browser? (Linux) |
+| `test/startup.mjs` | Is Adumbra in time when a link opens the browser? (Linux) |
 | `test/links.mjs` | Can a grabber dress up its link so that the warning stays away? |
-| `test/detour.mjs` | And through a detour, such as another site or a site where Umbra is off? |
+| `test/detour.mjs` | And through a detour, such as another site or a site where Adumbra is off? |
 | `test/lookup.mjs` | Can a page look up your IP address or send it to somebody's chat? |
 | `test/chaos.mjs` | Does it keep protecting you while everything changes at the same time? |
 | `test/private.mjs` | Is anything from a private window saved? |
 | `test/settings.mjs` | Does every switch in the settings work, and is nothing in there twice? |
 | `test/store.mjs` | Is the version for the store only the blocker, and does it work? |
-| `test/version.mjs` | Does Umbra say once that there is a new version? |
+| `test/version.mjs` | Does Adumbra say once that there is a new version? |
 | `test/renew.mjs` | Does updating with one click work, and does a fake, damaged or half download change nothing? |
 | `test/unmask.mjs` | Does an IP grabber see anything before you choose Allow? |
 | `test/services.mjs` | Do the link services keep your IP address to themselves? |
-| `test/where.mjs` | Does Umbra ask before a site learns where you are? |
+| `test/where.mjs` | Does Adumbra ask before a site learns where you are? |
 | `test/asks.mjs` | How often does it ask on real sites? |
 | `test/strict.mjs` | Do the right windows close, and do the others open? |
 | `test/redirect.mjs` | Are redirects to ads stopped? |
@@ -225,7 +227,7 @@ The tests open a real Edge, Chrome or Firefox. On Windows, start with `node test
 | `test/paste.mjs` | Can a page put a command on your clipboard without you knowing? |
 | `test/scare.mjs` | Do you get away from a fake virus screen, and do films, games and articles just work? |
 | `test/scarewords.mjs` | Are the words of a fake virus screen recognised, and those of normal pages left alone? |
-| `test/makers.mjs` | Does Umbra know whose video it is when two makers posted it together? |
+| `test/makers.mjs` | Does Adumbra know whose video it is when two makers posted it together? |
 | `test/words.mjs` | Are fake addresses and commands recognised, and normal ones left alone? |
 | `test/whereto.mjs` | Does the link check give the right answer without opening the link? |
 | `test/update.mjs` | Do pages that were open during an update stay quiet? |
@@ -245,16 +247,16 @@ The tests open a real Edge, Chrome or Firefox. On Windows, start with `node test
 | `test/monkey.mjs` | What if you press everything at random for a minute? |
 | `test/combi.mjs` | Do functions get in each other's way, and does damaged storage repair itself? |
 | `test/typed.mjs` | What if you type nonsense, or 40,000 rules of your own? |
-| `test/extra.mjs` | What if another ad blocker takes all the room, or Umbra may not see a site? |
+| `test/extra.mjs` | What if another ad blocker takes all the room, or Adumbra may not see a site? |
 | `test/busy.mjs` | Forty tabs at once, thousands of cookies, no internet: still fine? |
 | `test/text.mjs` | Does nonsense or an enormous text ever make a function fail or hang? |
-| `test/hang.mjs` | Can a page hang because Umbra renews itself at that very moment? |
+| `test/hang.mjs` | Can a page hang because Adumbra renews itself at that very moment? |
 
 `local.mjs`, `tools.mjs`, `firefox.mjs` and the YouTube tests run on Linux with Playwright, in a folder next to `umbra` and `umbra-firefox`.
 
 ## Something not working?
 
-Try gentle mode for that site first. Still broken, or do you know an IP grabber Umbra misses? [Open an issue](../../issues) with the address of the page and what you saw.
+Try gentle mode for that site first. Still broken, or do you know an IP grabber Adumbra misses? [Open an issue](../../issues) with the address of the page and what you saw.
 
 ## Thanks to
 

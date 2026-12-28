@@ -1,4 +1,4 @@
-// Signs the zip for a release, so Umbra can see that an update really comes from the maker. The key is not in this folder. Without a key there is no Umbra.sig, and updating works by hand.
+// Signs the zip for a release, so Adumbra can see that an update really comes from the maker. The key is not in this folder. Without a key there is no Adumbra.sig, and updating works by hand.
 import crypto from 'node:crypto'; import fs from 'node:fs'; import path from 'node:path';
 export const KEYFILE = process.env.UMBRA_KEY ?? path.join(import.meta.dirname, '../../umbra-sleutel/update.pem');
 export function note(zip, v, key) { const sha256 = crypto.createHash('sha256').update(zip).digest('hex'); return JSON.stringify({ v, sha256, sig: crypto.sign('sha256', Buffer.from(`umbra\n${v}\n${sha256}`), { key, dsaEncoding: 'ieee-p1363' }).toString('base64') }); }

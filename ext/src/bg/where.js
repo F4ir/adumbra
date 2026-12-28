@@ -6,8 +6,8 @@ import { applyScripts } from './scripts.js';
 import { change, getCfg } from './state.js';
 import { toast } from './toast.js';
 const T = {
-  nl: { geo: ['Deze site wil je locatie weten', ''], ip: ['Deze site zoekt je IP-adres op', 'Dat doen IP-grabbers, maar ook gewone sites die je land willen weten. Umbra hield het tegen.'], hook: ['Misschien een IP-grabber', 'Deze site wil iets naar iemands chat sturen. Zo werken veel IP-grabbers, maar het kan ook een contactformulier zijn. Umbra hield het tegen.'], yes: 'Toestaan', no: 'Niet toestaan', x: 'Sluiten, niet toestaan' },
-  en: { geo: ['This site wants to know your location', ''], ip: ['This site is looking up your IP address', 'IP grabbers do that, but so do normal sites that want to know your country. Umbra stopped it.'], hook: ['Possibly an IP grabber', 'This site wants to send something to somebody\'s chat. Many IP grabbers work like that, but it can also be a contact form. Umbra stopped it.'], yes: 'Allow', no: 'Do not allow', x: 'Close, do not allow' },
+  nl: { geo: ['Deze site wil je locatie weten', ''], ip: ['Deze site zoekt je IP-adres op', 'Dat doen IP-grabbers, maar ook gewone sites die je land willen weten. Adumbra hield het tegen.'], hook: ['Misschien een IP-grabber', 'Deze site wil iets naar iemands chat sturen. Zo werken veel IP-grabbers, maar het kan ook een contactformulier zijn. Adumbra hield het tegen.'], yes: 'Toestaan', no: 'Niet toestaan', x: 'Sluiten, niet toestaan' },
+  en: { geo: ['This site wants to know your location', ''], ip: ['This site is looking up your IP address', 'IP grabbers do that, but so do normal sites that want to know your country. Adumbra stopped it.'], hook: ['Possibly an IP grabber', 'This site wants to send something to somebody\'s chat. Many IP grabbers work like that, but it can also be a contact form. Adumbra stopped it.'], yes: 'Allow', no: 'Do not allow', x: 'Close, do not allow' },
 };
 const waiting = new Map(), quiet = new Map();
 // Answers from private windows. In the memory of the browser only, gone when it closes.
@@ -20,7 +20,7 @@ function ask(tab, host, kind, c) {
   toast(tab.id, { title: t[kind][0], host, text: t[kind][1], buttons: [[t.yes, 'go', m(true)], [t.no, 'no', m(false)]], cross: m(false), crossLabel: t.x, gone: m(null), ms: 20000 }).then(ok => { if (!ok) w.done(false); });
   return w.p;
 }
-// Yes and no are remembered. No answer counts as no for now, and Umbra asks again another time.
+// Yes and no are remembered. No answer counts as no for now, and Adumbra asks again another time.
 export async function answer(m, s) {
   const w = waiting.get(s.tab.id), host = noWww(hostOf(s.tab.url ?? '')); if (!w || w.host !== m.host || host !== m.host) return;
   if (m.yes === null) { if (quiet.size > 500) quiet.clear(); quiet.set(host, Date.now()); w.done(false); return; }

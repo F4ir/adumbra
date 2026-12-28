@@ -1,4 +1,4 @@
-// Other files in the folder: does Umbra restart by itself, without errors and with everything back? node self.mjs <ext> <newer>
+// Other files in the folder: does Adumbra restart by itself, without errors and with everything back? node self.mjs <ext> <newer>
 import fs from 'node:fs'; import { start, sleep, ready } from './lib.mjs'; const [,, name, other] = process.argv; const dir = `${name}-self${process.pid}`; fs.cpSync(name, dir, { recursive: true });
 const b = await start(dir); await ready(b); const key = d => JSON.parse(fs.readFileSync(d + '/data/groups.json')).stamp, id = b.id;
 await b.sw.evaluate(async () => { const { cfg = {} } = await chrome.storage.local.get('cfg'); await chrome.storage.local.set({ cfg: { ...cfg, off: ['example.org'], welcomed: true } }); });

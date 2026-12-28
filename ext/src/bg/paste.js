@@ -5,8 +5,8 @@ import { change, getCfg } from './state.js';
 import { count } from './tabs.js';
 import { toast } from './toast.js';
 const T = {
-  nl: ['Pas op: deze site wil je iets laten plakken', 'Dit is een opdracht die iets van internet haalt en op je pc uitvoert. Vraagt de site om Windows + R of plakken in een zwart venster? Doe dat niet, zo krijg je een virus. Umbra heeft het niet gekopieerd.', 'Niet kopiëren', 'Toch kopiëren', 'Altijd op deze site', 'Sluiten'],
-  en: ['Careful: this site wants you to paste something', 'This is a command that gets something from the internet and runs it on your computer. Does the site ask for Windows + R, or to paste it in a black window? Do not do that, it is how you get a virus. Umbra did not copy it.', 'Do not copy', 'Copy anyway', 'Always on this site', 'Close'],
+  nl: ['Pas op: deze site wil je iets laten plakken', 'Dit is een opdracht die iets van internet haalt en op je pc uitvoert. Vraagt de site om Windows + R of plakken in een zwart venster? Doe dat niet, zo krijg je een virus. Adumbra heeft het niet gekopieerd.', 'Niet kopiëren', 'Toch kopiëren', 'Altijd op deze site', 'Sluiten'],
+  en: ['Careful: this site wants you to paste something', 'This is a command that gets something from the internet and runs it on your computer. Does the site ask for Windows + R, or to paste it in a black window? Do not do that, it is how you get a virus. Adumbra did not copy it.', 'Do not copy', 'Copy anyway', 'Always on this site', 'Close'],
 };
 const open = new Map();
 export async function pasteAsk(m, s) {

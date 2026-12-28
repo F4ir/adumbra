@@ -27,7 +27,7 @@ export const secret = 'umbra-trusted';
 const envOf = firefox => [firefox ? 'firefox' : 'chromium', 'native_css_has', 'mv3', 'ublock', 'ubol'];
 export const prune = (text, firefox) => sfp.utils.preparser.prune(text, envOf(firefox)).replace(/ \\\r?\n {4}/g, ' ');
 // Only the lists of uBlock itself may use the strong page scripts.
-// This one says yes to cookies on DPG sites. Umbra says no there, see content/dpg.js.
+// This one says yes to cookies on DPG sites. Adumbra says no there, see content/dpg.js.
 const UNWANTED = /^myprivacy\.dpgmedia.*pg-accept-btn.*$/gm;
 export const joinLists = lists => lists.map(l => ({ ...l, text: l.text.replace(UNWANTED, '') })).map(l => l.url.startsWith('https://ublockorigin.github.io/uAssets/filters/') ? `!#trusted on ${secret}\n${l.text}\n!#trusted off ${secret}` : l.text.replace(/^!#trusted.*/gm, '')).join('\n');
 function lineHash(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193); return h >>> 0; }
@@ -95,7 +95,7 @@ function cosmetic(res) {
   }
   const skip = new Set((res.genericCosmeticExceptions ?? []).map(e => e.selector));
   for (const [sel, d] of res.specificCosmetic ?? []) {
-    // Some lists hide the whole page of an advertising company. A blank page helps nobody: Umbra warns when a site sends you there.
+    // Some lists hide the whole page of an advertising company. A blank page helps nobody: Adumbra warns when a site sends you there.
     if (d.rejected || /^(html|body|:root|\*)$/i.test(sel.trim())) continue;
     for (const h of d.matches ?? []) add(h, sel);
     for (const h of d.excludeMatches ?? []) add(h, '!' + sel);

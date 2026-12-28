@@ -1,4 +1,4 @@
-// The other half: passes the question on to Umbra and brings the answer back.
+// The other half: passes the question on to Adumbra and brings the answer back.
 import { tell } from './tell.js';
 (() => {
   let name = '';

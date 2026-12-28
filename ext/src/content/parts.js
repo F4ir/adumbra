@@ -41,7 +41,7 @@ export function parts({ cfg, player, videoId, busy, found, still = () => false }
 
   const draw = v => {
     const p = player(), line = $('.ytp-progress-bar', p); if (!line || !Number.isFinite(v.duration)) return;
-    const key = id + '|' + Math.round(v.duration) + '|' + cfg.length; // Scripts of an older Umbra that are still in the page can take the colours away.
+    const key = id + '|' + Math.round(v.duration) + '|' + cfg.length; // Scripts of an older Adumbra that are still in the page can take the colours away.
     if (drawn === key && bar?.parentNode === line && bar.childElementCount === many) return;
     clean('.umbra-bar,.umbra-time'); drawn = key; bar = el('div', 'umbra-bar'); const list = segs.filter(s => fits(s, v));
     // Short ones on top, otherwise a long one hides them.

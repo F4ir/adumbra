@@ -24,20 +24,20 @@ if (want('mix')) {
   await open(p, 'http://vooraf.nl/zet'); await inc(true); const q = await b.tab(); await open(q, 'http://geheim.nl/zet');
   await send({ what: 'set', cfg: { pauseUntil: Date.now() + 60000 } }); await open(q, 'http://geheim2.nl/zet'); await send({ what: 'set', cfg: { on: false } }); await open(q, 'http://geheim3.nl/zet'); t('paused and off while incognito is on: still on', !!(await send({ what: 'get' })).inc);
   await kill(); await sleep(300); await inc(false); let c = await cookies(); t('paused, off and restarted: that time is erased, the rest stays', !c.some(x => /geheim/.test(x)) && c.some(x => /vooraf/.test(x)), c);
-  const s1 = await cfg(); t('and Umbra is still off, as you left it', s1.on === false, s1.on); await send({ what: 'set', cfg: { on: true, pauseUntil: 0 } });
+  const s1 = await cfg(); t('and Adumbra is still off, as you left it', s1.on === false, s1.on); await send({ what: 'set', cfg: { on: true, pauseUntil: 0 } });
   // A backup in the middle of incognito mode, and the background stopped while it erases.
   await send({ what: 'set', cfg: { off: ['ooit.nl'] } }); const keep = await cfg(); await inc(true); const q2 = await b.tab(); await open(q2, 'http://geheim4.nl/zet'); await send({ what: 'site', host: 'geheim4.nl', off: true }); await send({ what: 'restore', cfg: { ...keep, off: ['ooit.nl', 'geheim5.nl'], accent: 'green' } });
   o.js(`chrome.runtime.sendMessage({what:'incognito',on:false}).catch(()=>0)`).catch(() => {}); await sleep(700); await kill(); await sleep(400); await send({ what: 'get' }); await sleep(6000); c = await cookies(); const s2 = await cfg(); t('stopped halfway while erasing: finishes by itself', !(await send({ what: 'get' })).inc && !c.some(x => /geheim/.test(x)) && !JSON.stringify(s2).includes('geheim') && s2.off.includes('ooit.nl'), [c, s2.off]);
-  const left = await o.js(`chrome.storage.local.get(null).then(x=>JSON.stringify(x).match(/.{30}geheim\\d?.{20}/g))`); t('no name from that time is left in Umbra', !left, left);
+  const left = await o.js(`chrome.storage.local.get(null).then(x=>JSON.stringify(x).match(/.{30}geheim\\d?.{20}/g))`); t('no name from that time is left in Adumbra', !left, left);
   // On and off as fast as possible, from two places.
-  await o.js(`Promise.all(Array.from({length:12},(_,i)=>chrome.runtime.sendMessage({what:'incognito',on:i%2===0}).catch(()=>0)))`).catch(() => {}); await sleep(500); const i2 = (await send({ what: 'get' })).inc; t('twelve times on and off at once: ends off', !i2, i2); await open(p, 'http://vooraf.nl/a'); t('and Umbra still works', await hidden(p));
+  await o.js(`Promise.all(Array.from({length:12},(_,i)=>chrome.runtime.sendMessage({what:'incognito',on:i%2===0}).catch(()=>0)))`).catch(() => {}); await sleep(500); const i2 = (await send({ what: 'get' })).inc; t('twelve times on and off at once: ends off', !i2, i2); await open(p, 'http://vooraf.nl/a'); t('and Adumbra still works', await hidden(p));
   await o.js(`Promise.all(Array.from({length:30},(_,i)=>chrome.runtime.sendMessage(i%3===0?{what:'site',host:'proef'+i+'.nl',off:true}:i%3===1?{what:'set',cfg:{on:i%2===0}}:{what:'filters',text:'proef.nl##.eigenvak'})))`); await send({ what: 'set', cfg: { on: true } }); await open(p, 'http://proef.nl/a', 1200); const s3 = await cfg(); t('thirty changes at once: none is lost', s3.off.filter(x => /^proef\d+/.test(x)).length === 10 && await hidden(p, '#vak'), [s3.off, s3.filters]);
 }
 if (want('broken')) {
-  // What is stored is damaged, by a crash or a full disk. Umbra goes on with what is right.
+  // What is stored is damaged, by a crash or a full disk. Adumbra goes on with what is right.
   const junk = ['null', '"x"', '[]', '{}', '7', '{"days":null,"total":3,"who":[]}', '{"open":null,"since":"x"}', '{"parts":7,"docs":{},"grab":"x","time":"x"}'];
   for (const k of ['cfg', 'stats', 'dyn', 'incognito', 'once', 'rx', 'urx', 'yt', 'news', 'h1', 'u1']) for (const [i, v] of junk.entries()) { if (i % 2 && !['stats', 'dyn', 'incognito'].includes(k)) continue;
-    await o.js(`chrome.storage.local.set({${JSON.stringify(k)}:${v}})`); await kill(); await sleep(60); const r = await send({ what: 'get' }).catch(e => ({ error: e.message })); await send({ what: 'set', cfg: { gpc: i % 2 === 0 } }).catch(() => {}); if (!r?.cfg || r.error) { t(`${k} is ${v}: Umbra answers`, false, r); continue; }
+    await o.js(`chrome.storage.local.set({${JSON.stringify(k)}:${v}})`); await kill(); await sleep(60); const r = await send({ what: 'get' }).catch(e => ({ error: e.message })); await send({ what: 'set', cfg: { gpc: i % 2 === 0 } }).catch(() => {}); if (!r?.cfg || r.error) { t(`${k} is ${v}: Adumbra answers`, false, r); continue; }
     if (i === 2 || i > 5) { hits = []; await open(p, 'http://proef.nl/a', 700); const h = await hidden(p); await open(p, 'http://grabify.link/x', 500); t(`${k} is ${v}: still protects`, h && !hits.some(x => /grabify/.test(x)), [h, hits]); }
     await o.js(`chrome.storage.local.remove(${JSON.stringify(k)})`); }
   // The rules you made yourself come back after a new start, also when the made ones are damaged.

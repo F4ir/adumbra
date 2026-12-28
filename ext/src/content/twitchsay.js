@@ -14,7 +14,7 @@ import { read, tell } from './tell.js';
   };
   const show = () => {
     if (!live()) return; hide(); path = location.pathname; was = -1;
-    box = document.createElement('div'); box.className = 'umbra-tw'; box.setAttribute('style', 'display:none;position:absolute;left:0;right:0;bottom:22%;z-index:5;pointer-events:none;text-align:center;font:500 15px/1.4 system-ui,sans-serif;color:#fff'); const s = document.createElement('span'); s.setAttribute('style', 'display:inline-block;padding:9px 16px;border-radius:10px;background:rgba(15,13,22,.88)'); s.textContent = isNl(cfg) ? 'Umbra haalt een reclame weg. De stream gaat zo verder.' : 'Umbra is removing an ad. The stream goes on in a moment.'; box.append(s); timer = setInterval(look, 400);
+    box = document.createElement('div'); box.className = 'umbra-tw'; box.setAttribute('style', 'display:none;position:absolute;left:0;right:0;bottom:22%;z-index:5;pointer-events:none;text-align:center;font:500 15px/1.4 system-ui,sans-serif;color:#fff'); const s = document.createElement('span'); s.setAttribute('style', 'display:inline-block;padding:9px 16px;border-radius:10px;background:rgba(15,13,22,.88)'); s.textContent = isNl(cfg) ? 'Adumbra haalt een reclame weg. De stream gaat zo verder.' : 'Adumbra is removing an ad. The stream goes on in a moment.'; box.append(s); timer = setInterval(look, 400);
   };
   // The newest rules, or nothing at all for a while when the rules no longer fit.
   const pass = () => { const rules = tw.n > MADE ? cleanRules(tw.r) : null; document.dispatchEvent(new CustomEvent('umbra-tw-set', { detail: JSON.stringify({ on: live() && !(tw.calm > Date.now()) && !rules?.off, rules }) })); };
@@ -27,7 +27,7 @@ import { read, tell } from './tell.js';
   setInterval(() => {
     other(); const v = document.querySelector('video'); if (!v || !live() || document.hidden) return;
     const moves = v.currentTime !== at; at = v.currentTime; if (moves) { still = 0; if (++good === 20) { if (seen) tell({ what: 'twitch', why: 'ok' }); else if (/^\/\w+\/?$/.test(from)) wrong('ad'); } return; }
-    // Standing still after Umbra did something, while nothing is in the way and nobody paused it.
+    // Standing still after Adumbra did something, while nothing is in the way and nobody paused it.
     good = 0; if (helped && (!v.paused || !v.currentTime) && !asks(v) && ++still === (waits ? 200 : 25)) wrong('stuck');
   }, 1000);
   pass();
