@@ -22,15 +22,23 @@ import { tell } from './tell.js';
     if (!watching()) return null;
     const flexy = $('ytd-watch-flexy'); if (flexy && flexy.getAttribute('video-id') && flexy.getAttribute('video-id') !== videoId()) return null;
     const a = $('ytd-watch-metadata ytd-video-owner-renderer ytd-channel-name a[href], #owner ytd-channel-name a[href], .slim-owner-icon-and-title[href]');
-    const href = a?.getAttribute('href'); if (!href) return null;
-    let id = href; try { id = decodeURIComponent(href); } catch { }
-    return { id: id.toLowerCase().replace(/^\/(?=@)/, ''), name: a.textContent.trim() || href };
+    const href = a?.getAttribute('href'); if (!href) return makers[videoId()] ?? null;
+    return named(href, a.textContent.trim());
   };
+  const named = (href, name) => { let id = href; try { id = decodeURIComponent(href); } catch { } return { id: id.toLowerCase().replace(/^\/(?=@)/, ''), name: name || href }; };
+  // A video by two makers together has no link to a channel on the page. Then YouTube itself tells who posted it.
+  const makers = {}, asking = {}, together = () => watching() && $('ytd-watch-metadata #owner #attributed-channel-name a:not([href])');
+  const maker = id => asking[id] ??= (async () => {
+    const r = await fetch('/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id), { credentials: 'omit', signal: AbortSignal.timeout(8000) }).catch(() => null), x = r?.ok ? await r.json().catch(() => null) : null;
+    let path = ''; try { path = new URL(x.author_url).pathname; } catch { } if (/^\/(@|channel\/)./.test(path)) makers[id] = named(path, String(x.author_name ?? '').trim()); else setTimeout(() => delete asking[id], 30000);
+  })();
   chrome.runtime.onMessage.addListener((m, s, reply) => { if (m?.what === 'channel' && top) reply(channel()); });
   const go = off => { const key = 'umbra-' + videoId() + off, last = +sessionStorage.getItem(key) || 0; if (Date.now() - last < 20000) return; sessionStorage.setItem(key, Date.now()); const u = new URL(location.href); if (off) u.searchParams.set('umbra', 'off'); else u.searchParams.delete('umbra'); location.replace(u); };
   let checked = '';
   const checkChannel = () => {
     if (!top || !watching() || checked === videoId()) return;
+    // Asked at once, because the menu wants its answer right away.
+    if (!asking[videoId()] && together()) maker(videoId());
     if (!cfg.channels.length && !loadedOff) return;
     const ch = channel(); if (!ch) return;
     checked = videoId();

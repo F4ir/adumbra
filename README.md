@@ -225,6 +225,7 @@ The tests open a real Edge, Chrome or Firefox. On Windows, start with `node test
 | `test/paste.mjs` | Can a page put a command on your clipboard without you knowing? |
 | `test/scare.mjs` | Do you get away from a fake virus screen, and do films, games and articles just work? |
 | `test/scarewords.mjs` | Are the words of a fake virus screen recognised, and those of normal pages left alone? |
+| `test/makers.mjs` | Does Umbra know whose video it is when two makers posted it together? |
 | `test/words.mjs` | Are fake addresses and commands recognised, and normal ones left alone? |
 | `test/whereto.mjs` | Does the link check give the right answer without opening the link? |
 | `test/update.mjs` | Do pages that were open during an update stay quiet? |

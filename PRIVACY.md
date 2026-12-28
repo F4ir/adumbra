@@ -14,7 +14,7 @@ Your settings, your own rules, the sites you allow, the sites you hide from sear
 | [SponsorBlock](https://sponsor.ajay.app) | Parts of a YouTube video to skip. You can turn this off | The first 4 characters of a code made from the video. Many videos share those, so it cannot tell which one you watch |
 | DeArrow, on the same address as SponsorBlock | Only when you turn on honest titles: what viewers wrote for the videos on your screen | The same first 4 characters |
 | Twitch itself | Only in the version from GitHub, and only when you turn on ads on Twitch: a new connection to the stream you are watching | Which stream that is, and who you are if you are signed in there. Twitch already knows, because you are watching it |
-| YouTube itself | Only when you turn on original titles: the real title of the videos on your screen. And when you block a channel: whose video it is | Which videos those are. YouTube already knows, because it put them on your screen |
+| YouTube itself | When you turn on original titles: the real title of the videos on your screen. And when you block a channel, or watch a video by two makers together: whose video it is | Which videos those are. YouTube already knows, because it put them on your screen |
 | [Return YouTube Dislike](https://returnyoutubedislike.com) | Only in the version from GitHub, and only when you turn on dislikes | Which video you open |
 | unshorten.me, redirectcheck.org, domainee.dev or microlink.io | Only when you ask where a link goes, or choose Do not allow for an IP grabber | That one link |
 | GitHub | Only in the version from GitHub: is there a new version, and the update itself when you click Update. With ads on Twitch turned on also: are there new rules for Twitch? | Only the request itself |
